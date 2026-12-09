@@ -1,4 +1,4 @@
-header:not(.portfolio) {
+header {
   position: relative;
   width: 100%;
   z-index: 666;
@@ -34,7 +34,7 @@ header:not(.portfolio) {
   }
 }
 
-.site-header:not(.portfolio) {
+.site-header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;

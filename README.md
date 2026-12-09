@@ -39,7 +39,7 @@ Le immagini dimostrative sono in `docs/public`. Le immagini inserite in WordPres
 
 ```sh
 npm install
-npm run dev           # documentazione e portfolio dimostrativo con Vite
+npm run dev           # documentazione con Vite
 npm run build:docs    # genera dist/docs
 npm run build:theme   # genera theme/assets e theme/components
 npm run watch:theme   # ricompila asset e componenti durante il lavoro sul tema
@@ -78,4 +78,4 @@ Il flusso è: campo Complex di Carbon Fields della pagina -> `theme/page.php` ->
 
 Versionare `src`, `docs`, i file sorgente del tema, script, configurazioni e lockfile. `node_modules`, `vendor`, build e strumenti temporanei sono esclusi da Git. La cartella WordPress e il database sono fuori dal repository: contenuti, caricamenti e configurazione richiedono un backup separato.
 
-I backup precedenti in `git-recovery-*` restano separati e non partecipano alla build.
+Il branch `main` contiene il framework, la documentazione e il tema WordPress. Il portfolio personale si sviluppa su `portfolio-version`, dove `npm run dev` serve la pagina `/portfolio.html` e `npm run build:docs` la genera in `dist/docs`.
