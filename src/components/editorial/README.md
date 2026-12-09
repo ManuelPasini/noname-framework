@@ -9,7 +9,7 @@ Componente Twig composto con le utility del framework. Esempi nella pagina princ
     title: 'Titolo del contenuto',
     text: 'Testo del contenuto',
     ratio: 'ratio-16-9',
-    image: { src: '/images/gallery-91.jpg', alt: 'Descrizione della fotografia' }
+    image: { src: '/images/demo-1.jpg', alt: 'Descrizione della fotografia' }
   }
 } only %}
 ```

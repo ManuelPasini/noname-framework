@@ -58,7 +58,7 @@ Lo script crea la junction:
 
 ```text
 C:\xampp\htdocs\pixelcut-wp\wp-content\themes\pixelcut
-  -> C:\Users\manuelpasini\Desktop\pixelcut\theme
+  -> <cartella-del-repository>\theme
 ```
 
 Non copia il tema e non sovrascrive una destinazione esistente. Se sposti il progetto, il collegamento andra ricreato. La junction serve solo in locale; sull'hosting si trasferisce il contenuto completo di `theme`, dopo build e installazione delle dipendenze PHP.
@@ -78,4 +78,4 @@ Il flusso è: campo Complex di Carbon Fields della pagina -> `theme/page.php` ->
 
 Versionare `src`, `docs`, i file sorgente del tema, script, configurazioni e lockfile. `node_modules`, `vendor`, build e strumenti temporanei sono esclusi da Git. La cartella WordPress e il database sono fuori dal repository: contenuti, caricamenti e configurazione richiedono un backup separato.
 
-Il branch `main` contiene il framework, la documentazione e il tema WordPress. Il portfolio personale si sviluppa su `portfolio-version`, dove `npm run dev` serve la pagina `/portfolio.html` e `npm run build:docs` la genera in `dist/docs`.
+Il video dimostrativo Flower proviene dagli [esempi MDN](https://interactive-examples.mdn.mozilla.net/pages/tabbed/video.html).

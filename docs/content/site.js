@@ -1,6 +1,6 @@
-export const galleryImages = ["91", "92", "991", "94", "93", "95", "96", "97", "98", "99"].map((number) => ({
-  src: `/images/gallery-${number}.jpg`,
-  alt: `Esempio immagine gallery ${number}`
+export const galleryImages = ["blu", "viola", "verde"].map((color, index) => ({
+  src: `/images/demo-${index + 1}.jpg`,
+  alt: `Composizione geometrica su fondo ${color}`
 }));
 
 export const pageDefaults = {
