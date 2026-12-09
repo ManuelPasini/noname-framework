@@ -74,12 +74,6 @@ h1 {
    @extend .text-4xl;
 }
 
-h2 {
-  @extend .text-3xl;
-  color: #f00;
-  margin-bottom: var(--space-md);
-}
-
 h3 {
   @extend .text-2xl;
 }

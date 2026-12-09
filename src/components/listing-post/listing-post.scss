@@ -1,0 +1,16 @@
+.listing-post {
+  &__link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  &__image {
+    background: #f2f2f2;
+  }
+
+  &__date {
+    display: block;
+    color: #666;
+  }
+}

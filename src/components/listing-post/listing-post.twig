@@ -1,0 +1,24 @@
+{# component: { title, posts: [{ title, url, excerpt, date, datetime, image: { src, alt } }] } #}
+<div class="listing-post__layout my-3xl">
+  {% if component.title %}
+    <h2 class="text-2xl weight-700 mb-lg">{{ component.title|escape }}</h2>
+  {% endif %}
+  <div class="grid grid-cols-1 grid-cols-md-2 grid-cols-lg-3 gap-lg">
+    {% for post in component.posts %}
+      <article class="listing-post__card min-w-0">
+        <a class="listing-post__link" href="{{ post.url|escape('html_attr') }}">
+          <div class="listing-post__image media ratio-16-9 overflow-hidden mb-md">
+            {% if post.image.src %}
+              <img src="{{ post.image.src|escape('html_attr') }}" alt="{{ post.image.alt|default('')|escape('html_attr') }}" loading="lazy" decoding="async">
+            {% endif %}
+          </div>
+          <time class="listing-post__date text-xs" datetime="{{ post.datetime|escape('html_attr') }}">{{ post.date|escape }}</time>
+          <h3 class="listing-post__title text-lg weight-700 mt-sm">{{ post.title|default('Senza titolo')|escape }}</h3>
+        </a>
+        {% if post.excerpt %}<p class="text-sm mt-sm">{{ post.excerpt|escape }}</p>{% endif %}
+      </article>
+    {% else %}
+      <p class="text-sm">Nessun articolo pubblicato.</p>
+    {% endfor %}
+  </div>
+</div>

@@ -1,0 +1,28 @@
+<section class="documentation-section listing-post">
+  {% include '../../../src/components/listing-post/listing-post.twig' with { component: {
+    title: 'Ultimi articoli',
+    posts: [
+      {
+        title: 'Uno sguardo ai nuovi progetti',
+        url: '#listing-post-projects',
+        excerpt: 'Idee, dettagli e appunti dai progetti a cui stiamo lavorando.',
+        date: '30 ottobre 2026', datetime: '2026-10-30',
+        image: { src: '/images/gallery-91.jpg', alt: 'Fotografia di un progetto' }
+      },
+      {
+        title: 'Il valore delle cose semplici',
+        url: '#listing-post-simple',
+        excerpt: 'Un approccio essenziale per lasciare spazio alle immagini e alle storie.',
+        date: '28 ottobre 2026', datetime: '2026-10-28',
+        image: { src: '/images/gallery-92.jpg', alt: 'Dettaglio fotografico' }
+      },
+      {
+        title: 'Appunti dal nostro studio',
+        url: '#listing-post-studio',
+        excerpt: 'Una raccolta di spunti e riflessioni sul nostro lavoro quotidiano.',
+        date: '25 ottobre 2026', datetime: '2026-10-25',
+        image: { src: '/images/gallery-93.jpg', alt: 'Immagine dalla raccolta dello studio' }
+      }
+    ]
+  } } only %}
+</section>

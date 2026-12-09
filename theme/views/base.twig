@@ -7,9 +7,7 @@
   </head>
   <body class="{{ body_class|escape('html_attr') }}">
     {{ function('wp_body_open')|raw }}
-    <div class="container">
       {% include 'header/header.twig' %}
-    </div>
     <main id="content">{% block content %}{% endblock %}</main>
     {{ function('wp_footer')|raw }}
   </body>

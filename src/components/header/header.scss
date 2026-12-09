@@ -1,9 +1,47 @@
-.site-header {
+header:not(.portfolio) {
+  position: relative;
+  width: 100%;
+  z-index: 666;
+  position: fixed;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 400ms ease, visibility 0s;
+
+  html.scroll-down & {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 400ms ease, visibility 0s 400ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    html.scroll-down & {
+      transition: none;
+    }
+  }
+
+  &:after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #ffffff;
+    z-index: 667;
+  }
+}
+
+.site-header:not(.portfolio) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-md);
+  z-index: 668;
+  position: relative;
 }
 
 .site-header__brand {
@@ -33,8 +71,8 @@
   box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 12%);
 }
 
-.site-navigation__item:hover > .site-navigation__submenu,
-.site-navigation__item:focus-within > .site-navigation__submenu {
+.site-navigation__item:hover>.site-navigation__submenu,
+.site-navigation__item:focus-within>.site-navigation__submenu {
   display: grid;
   gap: var(--space-xs);
 }
