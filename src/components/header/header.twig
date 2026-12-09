@@ -9,7 +9,7 @@
         {% endif %}
       </a>
       {% if primary_menu %}
-        <nav class="site-navigation" aria-label="Menu principale">
+        <nav class="site-navigation" aria-label="{{ menu_label|default('Menu principale')|escape('html_attr') }}">
           <ul class="site-navigation__list flex flex-wrap gap-md m-0 p-0" role="list">
             {% for item in primary_menu.items %}
               <li class="site-navigation__item relative">

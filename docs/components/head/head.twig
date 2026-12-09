@@ -1,20 +1,20 @@
 <head>
 	<meta charset="utf-8"/>
 	<meta name="viewport" content="width=device-width, initial-scale=1"/>
-	<title>NoName Framework</title>
+	<title>{{ page.name }}</title>
 	<meta name="description" content="{{ page.description }}"/>
 	<meta name="keywords" content="{{ page.keywords }}"/>
-	<meta name="author" content="NoName Framework"/>
+	<meta name="author" content="{{ page.name }}"/>
 	<meta name="robots" content="index, follow"/>
-	<meta property="og:title" content="NoName Framework"/>
+	<meta property="og:title" content="{{ page.name }}"/>
 	<meta property="og:description" content="{{ page.description }}"/>
 	<meta property="og:type" content="website"/>
-	<meta property="og:site_name" content="NoName Framework"/>
+	<meta property="og:site_name" content="{{ page.name }}"/>
 	<meta property="og:locale" content="{{ page.locale }}"/>
 	<meta name="twitter:card" content="summary"/>
-	<meta name="twitter:title" content="NoName Framework"/>
+	<meta name="twitter:title" content="{{ page.name }}"/>
 	<meta name="twitter:description" content="{{ page.description }}"/>
-	<meta name="application-name" content="NoName Framework"/>
+	<meta name="application-name" content="{{ page.name }}"/>
 	<script type="application/ld+json">{{ schemaJson }}</script>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

@@ -1,6 +1,6 @@
 {
   "name": "pixelcut/theme",
-  "description": "Tema WordPress Pixelcut con Timber",
+  "description": "A front-end framework and a modular component system for WordPress.",
   "type": "wordpress-theme",
   "require": {
     "php": ">=8.2",

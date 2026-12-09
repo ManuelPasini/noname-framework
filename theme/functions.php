@@ -86,6 +86,6 @@ add_action('wp_enqueue_scripts', function () {
 
 function pixelcut_require_timber(): void {
     if (!class_exists('Timber\\Timber')) {
-        wp_die('Installa le dipendenze Composer del tema Pixelcut.', 'Pixelcut', ['response' => 503]);
+        wp_die('Installa le dipendenze Composer del tema UncalledFor.', 'UncalledFor.', ['response' => 503]);
     }
 }

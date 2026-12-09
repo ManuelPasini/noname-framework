@@ -9,8 +9,6 @@
 
 .grid-docs__label {
   color: #f00;
-  font-weight: 700;
-  margin-bottom: var(--space-xs);
 }
 
 .grid-docs__visual {
@@ -24,13 +22,11 @@
   align-items: center;
   justify-content: center;
   min-width: 0;
-  min-height: 4rem;
-  padding: var(--space-xs);
-  background: #000;
-  color: #fff;
+  min-height: var(--space-2xl);
+  background: var(--docs-surface);
+  color: var(--docs-ink);
   text-align: center;
   overflow-wrap: anywhere;
-  font-size: var(--font-size-xs);
 }
 
 .grid-docs__ruler {
@@ -40,7 +36,6 @@
     min-width: 0;
     text-align: center;
     color: #f00;
-    font-size: var(--font-size-xs);
   }
 }
 

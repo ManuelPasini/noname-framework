@@ -14,6 +14,7 @@ await Promise.all(discoverPages().map(async ({ template, output: outputName }) =
   };
   const pageTemplate = Twig.twig({
     path: template,
+    base: resolve(root, "../src/components"),
     async: false
   });
   const schemaJson = JSON.stringify({

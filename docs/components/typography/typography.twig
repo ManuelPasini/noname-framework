@@ -1,80 +1,14 @@
-<section class="documentation-section typography" aria-labelledby="typography-title" data-gsap="reveal">
-	<div class="documentation-section__intro">
-		<h2 id="typography-title">Typography</h2>
-
-		<pre class="typography__code"><code>@include text($size, $margin, $weight);</code></pre>
-
-
-		<p>
-			<code>$size</code> required ·
-			<code>$margin</code> optional ·
-			<code>$weight</code> optional
-		</p>
-
-		<pre class="typography__code"><code>@include text(md, xs, 700);
+<div class="typography__examples grid gap-sm">
+  {% for size in ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'] %}
+    <div class="flex flex-column gap-sm p-sm">
+      <code class="text-xs">.text-{{ size }}</code>
+      <div class="text-{{ size }} weight-700">A fluid scale</div>
+    </div>
+  {% endfor %}
+</div>
+<div class="feature-variants mt-lg">
+  <h4 class="text-sm py-sm">Sass mixin and body text</h4>
+  <p>Pass the size first. Bottom margin and font weight are optional.</p>
+  <pre class="feature-code text-xs mt-0 mx-0 mb-md p-md"><code>@include text(md, xs, 700);
 @include text(md, $weight: 700);</code></pre>
-
-		<p>
-			Size utilities class:
-			<code>.text-{xs|sm|md|lg|xl|2xl|3xl|4xl}</code>
-		</p>
-
-		<p>
-			Weight utilities class:
-			<code>.weight-{100|200|300|400|500|600|700|800|900}</code>
-		</p>
-
-	</div>
-
-	<div class="typography__examples">
-		<div>
-			<p class="text-xs">.text-4xl .weight-700</p>
-			<div class="text-4xl weight-700">Example text</div>
-		</div>
-
-		<div>
-			<p class="text-xs">.text-3xl .weight-700</p>
-			<div class="text-3xl weight-700">Example text</div>
-		</div>
-
-		<div>
-			<p class="text-xs">.text-2xl .weight-700</p>
-			<div class="text-2xl weight-700">Example text</div>
-		</div>
-
-		<div>
-			<p class="text-xs">.text-xl .weight-700</p>
-			<div class="text-xl weight-700">Example text</div>
-		</div>
-
-		<div>
-			<p class="text-xs">.text-lg .weight-700</p>
-			<div class="text-lg weight-700">Example text</div>
-		</div>
-
-		<div>
-			<p class="text-xs">.text-md p</p>
-			<div class="text-md">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</div>
-		</div>
-
-		<div>
-			<p class="text-xs">.text-sm</p>
-			<div class="text-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</div>
-		</div>
-
-		<div>
-			<p class="text-xs">.text-xs</p>
-			<div class="text-xs">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.Example text</div>
-		</div>
-
-		<div>
-			<p class="text-xs">ul</p>
-			<ul>
-				<li>Elemento di lista</li>
-				<li>Elemento di lista</li>
-			</ul>
-		</div>
-	</div>
-
-
-</section>
+</div>

@@ -10,7 +10,7 @@
     {% for track in video.tracks|default([]) %}
       <track kind="{{ track.kind|default('captions')|escape('html_attr') }}" src="{{ track.src|escape('html_attr') }}" srclang="{{ track.lang|escape('html_attr') }}" label="{{ track.label|escape('html_attr') }}" {% if track.default %}default{% endif %}>
     {% endfor %}
-    Il tuo browser non supporta la riproduzione video.
+    {{ video.fallback_text|default('Il tuo browser non supporta la riproduzione video.')|escape }}
   </video>
   {% if video.mobile.sources %}
     <template data-video-mobile {% if video.mobile.poster is defined %}data-poster="{{ video.mobile.poster|escape('html_attr') }}"{% endif %}>
@@ -19,7 +19,7 @@
       {% endfor %}
     </template>
   {% endif %}
-  <button class="video-player__play" type="button" aria-label="Riproduci {{ video.label|default('video')|escape('html_attr') }}" hidden>
+  <button class="video-player__play" type="button" aria-label="{{ video.play_label|default('Riproduci ' ~ video.label|default('video'))|escape('html_attr') }}" hidden>
     <span aria-hidden="true"></span>
   </button>
 </div>

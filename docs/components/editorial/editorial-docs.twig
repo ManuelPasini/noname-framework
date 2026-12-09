@@ -1,22 +1,14 @@
-<section class="documentation-section" aria-labelledby="editorial-title">
-  <div class="documentation-section__intro">
-    <h2 id="editorial-title">Editorial</h2>
-    <p>Immagine e testo affiancati da 768px. Su mobile viene mantenuto l'ordine scelto.</p>
-    <p>Imposta <code>layout: 'image-text'</code> oppure <code>layout: 'text-image'</code>. Titolo, testo e immagine sono dati del componente.</p>
-    <p>Layout, font, spazi e immagini usano le utility del framework: <code>grid grid-cols-1 grid-cols-md-2 align-center gap-lg my-xl</code>, <code>text-2xl</code>, <code>text-md</code>, <code>media ratio-4-3</code> e <code>object-cover</code>. Lo SCSS resta disponibile per personalizzazioni.</p>
-  </div>
-  {% include '../../../src/components/editorial/editorial.twig' with { editorial: {
+{% include '../../../src/components/editorial/editorial.twig' with { component: {
     layout: 'image-text',
-    title: 'Immagine e testo',
-    text: 'Uno spazio per raccontare un progetto, accompagnando le parole con una fotografia.',
+    title: 'Image and text',
+    text: 'Pair a project description with an image.',
     ratio: 'ratio-4-3',
-    image: { src: '/images/demo-1.jpg', alt: 'Composizione geometrica su fondo blu' }
+    image: { src: '/images/yosemite.jpg', alt: 'Yosemite Valley from Tunnel View' }
   } } only %}
-  {% include '../../../src/components/editorial/editorial.twig' with { editorial: {
+  {% include '../../../src/components/editorial/editorial.twig' with { component: {
     layout: 'text-image',
-    title: 'Testo e immagine',
-    text: 'Lo stesso componente, con il testo prima dell’immagine. L’ordine si conserva anche sui dispositivi mobili.',
+    title: 'Text and image',
+    text: 'This variant places text first on both desktop and mobile.',
     ratio: 'ratio-16-9',
-    image: { src: '/images/demo-2.jpg', alt: 'Composizione geometrica su fondo viola' }
+    image: { src: '/images/hoh-rainforest.jpg', alt: 'Moss-covered branches in the Hoh Rain Forest' }
   } } only %}
-</section>

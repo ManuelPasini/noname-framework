@@ -1,23 +1,24 @@
-<section class="documentation-section" aria-labelledby="video-title">
-  <h2 id="video-title">Video</h2>
-  <p>Video nativo con copertina e Play personalizzato. Dopo l'avvio restano disponibili i controlli del browser, anche in pausa. Senza JavaScript i controlli sono visibili da subito.</p>
-  {% include '../../../src/components/video/video.twig' with { video: {
-    label: 'Fiore in primo piano',
+{% include '../../../src/components/video/video.twig' with { video: {
+    label: 'Flower close-up',
+    play_label: 'Play flower close-up',
+    fallback_text: 'Your browser does not support video playback.',
     class: 'ratio-4-3 ratio-md-16-9',
     sources: [{ src: '/videos/flower.mp4', type: 'video/mp4' }]
   } } %}
-  <pre class="typography__code"><code>{% verbatim %}{% include "../video/video.twig" with { video: {
-  label: 'Titolo progetto',
-  poster: '/images/copertina.webp',
+<div class="feature-variants mt-lg">
+  <h4 class="text-sm py-sm">Examples and variants</h4>
+<pre class="feature-code text-xs mt-0 mx-0 mb-md p-md"><code>{% verbatim %}{% include "../../src/components/video/video.twig" with { video: {
+  label: 'Project title',
+  poster: '/images/poster.webp',
   class: 'ratio-4-3 ratio-md-16-9',
   fit: 'object-contain',
-  sources: [{ src: '/videos/progetto.mp4', type: 'video/mp4' }]
+  sources: [{ src: '/videos/project.mp4', type: 'video/mp4' }]
 } } %}{% endverbatim %}</code></pre>
-  <p>Il percorso dell'include è relativo al template chiamante: da docs/templates usa ../../src/components/video/video.twig. Nel tema Timber usa video/video.twig. Poster è opzionale: indica un'immagine di copertina reale. Sources accetta anche più formati, nell'ordine di preferenza.</p>
-  <p>Usa le stesse utility ratio, object-fit e object-position delle immagini. Per un rapporto custom applica il mixin ratio alla tua classe. Tracks accetta src, lang, label, kind e default per sottotitoli in formato WebVTT.</p>
-  <h3>Video desktop e mobile</h3>
-  <pre class="typography__code"><code>{% verbatim %}{% include "../../src/components/video/video.twig" with { video: {
-  label: 'Titolo progetto',
+  <p>The include path is relative to the calling template. In Timber, use <code>video/video.twig</code>. The poster is optional, and sources may list multiple formats in preference order.</p>
+  <p>Video shares the image ratio, fit, and position utilities. Use the ratio mixin for custom ratios. WebVTT tracks accept src, lang, label, kind, and default.</p>
+  <h3 class="text-sm py-sm">Desktop and mobile sources</h3>
+  <pre class="feature-code text-xs mt-0 mx-0 mb-md p-md"><code>{% verbatim %}{% include "../../src/components/video/video.twig" with { video: {
+  label: 'Project title',
   poster: '/images/cover-desktop.webp',
   class: 'ratio-9-16 ratio-md-16-9',
   sources: [{ src: '/videos/desktop.mp4', type: 'video/mp4' }],
@@ -26,6 +27,6 @@
     sources: [{ src: '/videos/mobile.mp4', type: 'video/mp4' }]
   }
 } } %}{% endverbatim %}</code></pre>
-  <p>Sotto 768px viene selezionata la variante mobile; da 768px quella desktop. Il percorso di questo esempio parte da docs/templates. Senza mobile.sources si usa sempre il video principale. Se manca mobile.poster viene mantenuta la copertina desktop.</p>
-  <p>Al cambio di breakpoint il video si ferma e la nuova variante riparte dalla copertina: premi Play per avviarla dall'inizio. Senza JavaScript rimane disponibile il video desktop con controlli nativi. Le tracce dei sottotitoli sono condivise tra le due versioni.</p>
-</section>
+  <p>The mobile source applies below 768px. Without mobile.sources, the primary video is used at all widths. Without mobile.poster, the desktop poster is reused.</p>
+  <p>Crossing the breakpoint stops playback and resets the poster. Press Play to start the new source. Without JavaScript, the desktop source uses native controls. Both variants share caption tracks.</p>
+</div>

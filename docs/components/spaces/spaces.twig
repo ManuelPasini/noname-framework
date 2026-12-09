@@ -1,51 +1,29 @@
-<section class="documentation-section spaces" aria-labelledby="spaces-title" data-gsap="reveal">
-	<div class="documentation-section__intro">
-		<h2 id="spaces-title">Spacing</h2>
-		<p>
-			Le variabili
-			<code>--space-*</code>
-			contengono valori fluidi riutilizzabili per margini e padding.
-		</p>
-		<pre class="typography__code"><code>margin: var(--space-md);</code></pre>
-		<p>Utility: <code>{m|p}[t|r|b|l|x|y]-{size}</code>. m indica margin, p indica padding. Senza suffisso si applicano tutti i lati; t = sopra, r = destra, b = sotto, l = sinistra, x = orizzontale, y = verticale.</p>
-		<p>Responsive: <code>{m|p}[t|r|b|l|x|y]-{breakpoint}-{size}</code>. Dimensioni: xs, sm, md, lg, xl, 2xl, 3xl, 4xl oppure 0.</p>
-		<pre class="typography__code"><code>m mt mr mb ml mx my
-p pt pr pb pl px py</code></pre>
-		<pre class="typography__code"><code>mb-xs-md
-px-md-lg
-mb-lg-0</code></pre>
-		<p><code>mb-xs-md</code> applica lo spazio md sotto 576px. xs vale solo sotto sm; gli altri breakpoint valgono dalla propria soglia in su: sm 576px, md 768px, lg 1024px, xl 1280px, xxl 1440px.</p>
-		<p>Puoi combinare una classe base con quelle responsive: <code>p-xs p-md-lg</code>. A parità di proprietà le regole responsive prevalgono sulla base, indipendentemente dall'ordine delle classi nel markup.</p>
-
-	</div>
-
-	<article class="spaces__example">
-		<h3 class="text-sm">Margini e padding ai breakpoint</h3>
-		<p>Ordine dei segmenti: proprietà, eventuale lato, breakpoint, dimensione. Senza lato si applicano tutti i lati; x indica sinistra e destra, y indica sopra e sotto.</p>
-		<pre class="typography__code"><code>mb-xs-md
-px-md-lg
-py-lg-xl
-p-md-lg</code></pre>
-		<p>Nel primo esempio xs è il breakpoint (sotto 576px) e md è la dimensione dello spazio. In px-md-lg, md è il breakpoint (da 768px) e lg è la dimensione.</p>
-		<h3 class="text-sm">Azzerare su mobile, aggiungere su desktop</h3>
-		<pre class="typography__code"><code>&lt;div class="mt-0 mt-md-3xl"&gt;...&lt;/div&gt;</code></pre>
-		<p>Margine superiore 0 sotto 768px, 3xl da 768px in su.</p>
-		<h3 class="text-sm">Spazio solo su xs e sm</h3>
-		<pre class="typography__code"><code>&lt;div class="mb-lg mb-md-0"&gt;...&lt;/div&gt;</code></pre>
-		<p>Margine inferiore lg sotto 768px, 0 da 768px. Le varianti sm, md, lg, xl e xxl restano attive anche sugli schermi più grandi finché una variante successiva non le sovrascrive.</p>
-		<p>Inserisci queste utility nell'attributo <code>class</code>, insieme alle altre classi dell'elemento.</p>
-	</article>
-
-	<div class="spaces__examples">
+<div class="grid grid-cols-2 grid-cols-sm-4 grid-cols-lg-8 align-end gap-sm">
 		{% for name in ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'] %}
 			<article class="spaces__example">
 				<div class="spaces__meta">
-					<span class="text-xs">var(--space-{{ name }})</span>
+					<span class="text-xs weight-700 mb-xs">var(--space-{{ name }})</span>
 				</div>
-				<div class="spaces__visual pb-{{ name }}">
-					<span class="spaces__gap" aria-hidden="true"></span>
-				</div>
+				<div class="spaces__visual pb-{{ name }}" aria-hidden="true"></div>
 			</article>
 		{% endfor %}
 	</div>
-</section>
+<div class="feature-variants mt-lg">
+  <h4 class="text-sm py-sm">Examples and variants</h4>
+<article class="spaces__example">
+		<h3 class="text-sm">Responsive margin and padding</h3>
+		<p>Class order: property, optional side, breakpoint, size. Omit the side to target all sides. Use x for horizontal spacing and y for vertical spacing.</p>
+		<pre class="feature-code text-xs mt-0 mx-0 mb-md p-md"><code>mb-xs-md
+px-md-lg
+py-lg-xl
+p-md-lg</code></pre>
+		<p>mb-xs-md applies the md spacing value below 576px. px-md-lg applies lg horizontal padding from 768px.</p>
+		<h3 class="text-sm">Add spacing from md</h3>
+		<pre class="feature-code text-xs mt-0 mx-0 mb-md p-md"><code>&lt;div class="mt-0 mt-md-3xl"&gt;...&lt;/div&gt;</code></pre>
+		<p>Top margin is 0 below 768px and 3xl from 768px.</p>
+		<h3 class="text-sm">Spacing below md</h3>
+		<pre class="feature-code text-xs mt-0 mx-0 mb-md p-md"><code>&lt;div class="mb-lg mb-md-0"&gt;...&lt;/div&gt;</code></pre>
+		<p>Bottom margin is lg below 768px and 0 from 768px. The sm through xxl variants apply from their breakpoint up until a larger variant overrides them.</p>
+		<p>Add these utilities to the element’s <code>class</code> attribute.</p>
+	</article>
+</div>

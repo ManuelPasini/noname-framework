@@ -1,12 +1,87 @@
-export const galleryImages = ["blu", "viola", "verde"].map((color, index) => ({
-  src: `/images/demo-${index + 1}.jpg`,
-  alt: `Composizione geometrica su fondo ${color}`
-}));
+export const galleryImages = [
+  { src: "/images/yosemite.jpg", alt: "Yosemite Valley from Tunnel View" },
+  { src: "/images/hoh-rainforest.jpg", alt: "Moss-covered branches in the Hoh Rain Forest" },
+  { src: "/images/grand-prismatic-spring.jpg", alt: "Aerial view of Grand Prismatic Spring in Yellowstone" }
+];
+
+const name = "UncalledFor.";
+
+const frontendFeatures = [
+  {
+    id: "typography", title: "Typography", template: "../components/typography/typography.twig",
+    description: "Fluid typography with matching HTML utilities and Sass mixins.",
+    utilities: [".text-{size}", ".weight-{100…900}", "@include text($size, $margin, $weight)"],
+    code: '<p class="text-lg weight-700">Prominent title</p>'
+  },
+  {
+    id: "spacing", title: "Spacing", template: "../components/spaces/spaces.twig",
+    description: "Fluid margin and padding utilities with breakpoint variants.",
+    utilities: ["--space-{size}", ".{m|p}[side]-{size}", ".{m|p}[side]-{breakpoint}-{size}"],
+    code: '<div class="p-xs p-md-lg">Larger padding from 768px</div>'
+  },
+  {
+    id: "grid", title: "Grid", template: "../components/grid/grid.twig",
+    description: "Mobile-first grids with composable columns, spans, alignment, and gaps.",
+    utilities: [".grid-cols-*", ".col-span-*", ".col-start-*", ".grid-auto-*", ".gap-*", ".order-*"],
+    code: '<div class="grid grid-cols-1 grid-cols-md-2 gap-sm">\n  <div>First column</div>\n  <div>Second column</div>\n</div>'
+  },
+  {
+    id: "images", title: "Images", template: "../components/images/images.twig",
+    description: "Responsive images with aspect ratio, fit, and position controlled by utility classes.",
+    utilities: ["image.src", "image.alt", "image.class", "image.fit", "image.srcset", "image.mobile"],
+    code: "{% include '../../src/components/image/image.twig' with { image: {\n  src: '/images/yosemite.jpg',\n  alt: 'Yosemite Valley from Tunnel View',\n  class: 'ratio-4-5 ratio-md-16-9'\n} } only %}"
+  },
+  {
+    id: "video", title: "Video", template: "../components/video/video-docs.twig",
+    description: "Native video with a poster, a play button, and optional mobile sources.",
+    utilities: ["video.sources", "video.poster", "video.mobile", "video.tracks", ".ratio-*"],
+    code: "{% include '../../src/components/video/video.twig' with { video: {\n  label: 'Flower close-up',\n  class: 'ratio-4-3 ratio-md-16-9',\n  sources: [{ src: '/videos/flower.mp4', type: 'video/mp4' }]\n} } only %}"
+  }
+];
+
+const wordpressComponents = [
+  {
+    id: "text", title: "Text", template: "../components/text/text-docs.twig",
+    description: "Title, subtitle, and rich text with configurable width and alignment.",
+    utilities: ["component.title", "component.subtitle", "component.rich_text", "component.width", "component.alignment"],
+    code: "{% include 'text/text.twig' with { component: {\n  title: 'A text block',\n  subtitle: 'Title, subtitle, and body',\n  rich_text: '<p>Rich text supports <strong>emphasis</strong> and links.</p>',\n  width: 'content-width-8',\n  alignment: 'left'\n} } only %}"
+  },
+  {
+    id: "full-screen", title: "Full screen", template: "../components/full-screen/full-screen-docs.twig",
+    description: "Full-screen section with a background image and a Text overlay.",
+    utilities: ["component.background_image.src", "component.text", ".full-screen", ".h-screen"],
+    code: "<section class=\"full-screen w-full relative h-screen flex justify-center align-center overflow-hidden\">\n  {% include 'full-screen/full-screen.twig' with { component: {\n    background_image: { src: '/images/yosemite.jpg' },\n    text: { title: 'A full-screen section', alignment: 'center', embedded: true }\n  } } only %}\n</section>"
+  },
+  {
+    id: "editorial", title: "Editorial", template: "../components/editorial/editorial-docs.twig",
+    description: "Image and text sit side by side from 768px and stack below it. The order is configurable.",
+    utilities: ["component.layout", "component.ratio", "component.width", ".media", ".object-cover"],
+    code: "{% include '../../src/components/editorial/editorial.twig' with { component: {\n  layout: 'image-text',\n  title: 'Image and text',\n  text: 'Body text',\n  ratio: 'ratio-4-3',\n  image: { src: '/images/yosemite.jpg', alt: 'Yosemite Valley from Tunnel View' }\n} } only %}"
+  },
+  {
+    id: "listing-post", title: "Listing Post", template: "../components/listing-post/listing-post-docs.twig",
+    description: "Post cards with image, date, title, and excerpt in a one- to three-column grid.",
+    utilities: ["component.title", "component.posts", ".grid-cols-md-2", ".grid-cols-lg-3"],
+    code: "{% include '../../src/components/listing-post/listing-post.twig' with { component: {\n  title: 'Latest posts',\n  posts: posts\n} } only %}"
+  },
+  {
+    id: "header", title: "Header", template: "../components/header/header-docs.twig",
+    description: "Site-wide header with a site name or logo, primary navigation, and submenus.",
+    utilities: ["site", "brand_image", "primary_menu.items", "item.children"],
+    code: "{% include 'header/header.twig' with {\n  site: site,\n  brand_image: brand_image,\n  primary_menu: primary_menu\n} only %}"
+  }
+];
 
 export const pageDefaults = {
-  htmlLang: "it",
-  locale: "it_IT",
-  description: "NoName Framework: base frontend modulare con Twig, SCSS e JavaScript.",
-  keywords: "frontend framework, Twig, SCSS, JavaScript, componenti UI",
-  schema: { name: "NoName Framework", inLanguage: "it-IT" }
+  name,
+  sections: [
+    { id: "framework", title: "Front-end Framework", features: frontendFeatures },
+    { id: "wordpress", title: "UncalledFor. WP Theme W.I.P.", features: wordpressComponents }
+  ],
+  tagline: "Nobody asked for it. It works anyway.",
+  htmlLang: "en",
+  locale: "en_US",
+  description: "A front-end framework and a modular component system for WordPress.",
+  keywords: "frontend framework, Twig, SCSS, JavaScript, UI components",
+  schema: { name, inLanguage: "en-US" }
 };

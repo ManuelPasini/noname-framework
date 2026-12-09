@@ -1,45 +1,67 @@
 <!doctype html>
 <html lang="{{ page.htmlLang }}">
-	{% include "../components/head/head.twig" %}
+  {% include "../components/head/head.twig" %}
+  <body class="docs-page m-0">
+    <div class="container my-0">
+      <header class="docs-hero pt-3xl pb-2xl">
+        <h1 class="text-4xl">{{ page.name }}</h1>
+        <p class="docs-hero__tagline text-lg weight-700 mt-0 mb-xs" lang="en">{{ page.tagline }}</p>
+        <p class="docs-hero__description m-0" lang="en">{{ page.description }}</p>
+        <p class="docs-hero__statement text-xl mt-lg mb-0" lang="en">
+          Vibe coding is fucking great. But humans and machines need a common language.<br>
+          <strong>{{ page.name }}</strong> gives them one. Less guessing, more building.
+        </p>
+      </header>
 
-	<body>
+      <nav class="docs-nav flex flex-wrap gap-sm py-sm text-sm weight-700" aria-label="Documentation sections">
+        {% for section in page.sections %}
+          <a href="#{{ section.id }}">{{ section.title }}</a>
+        {% endfor %}
+      </nav>
+    </div>
 
-		<div class="container">
-			<header class="site-header" data-gsap="reveal">
-				<p class="text-xs">
-					Framework documentation / style guide
-				</p>
-				<h1>NoName Framework</h1>
-				<p>
-					Base frontend modulare e fluido.
-				</p>
-				<p class="typography__note text-lg">
-					Scala globale: <span class="red">
-					<code>xs</code>,
-					<code>sm</code>,
-					<code>md</code>,
-					<code>lg</code>,
-					<code>xl</code>,
-					<code>2xl</code>,
-					<code>3xl</code>,
-					<code>4xl</code></span>.
-				</p>
-			</header>
+    <main>
+      {% for section in page.sections %}
+        <section class="docs-section--{{ section.id }} pt-2xl" id="{{ section.id }}" aria-labelledby="{{ section.id }}-title">
+          <div class="container my-0">
+            <h2 class="docs-section__title text-3xl mb-md" id="{{ section.id }}-title">{{ section.title }}</h2>
+            {% if section.id == "wordpress" %}
+              {% include "../components/wordpress/workflow.twig" %}
+            {% endif %}
+            <nav class="docs-nav docs-nav--features flex flex-wrap gap-sm py-sm text-sm weight-700" aria-label="{{ section.title }}">
+              {% for feature in section.features %}
+                <a href="#{{ feature.id }}">{{ feature.title }}</a>
+              {% endfor %}
+            </nav>
+            {% for feature in section.features %}
+              <section class="feature grid gap-lg py-2xl" id="{{ feature.id }}" aria-labelledby="{{ feature.id }}-title">
+                <div class="feature__intro">
+                  <h3 class="text-2xl mb-sm" id="{{ feature.id }}-title">{{ feature.title }}</h3>
+                  <p class="m-0">{{ feature.description }}</p>
+                </div>
+                <div class="feature__body">
+                  <h4 class="text-sm mb-sm">Utilities and API</h4>
+                  <ul class="feature__utilities flex flex-wrap gap-xs mt-0 mb-lg p-0 text-xs">
+                    {% for utility in feature.utilities %}
+                      <li class="py-xs px-sm"><code>{{ utility }}</code></li>
+                    {% endfor %}
+                  </ul>
+                  <h4 class="text-sm mb-sm">Example</h4>
+                  <pre class="feature-code text-xs mt-0 mx-0 mb-md p-md"><code>{{ feature.code|escape }}</code></pre>
+                  <div class="feature__example">
+                    {% include feature.template %}
+                  </div>
+                </div>
+              </section>
+            {% endfor %}
+          </div>
+        </section>
+      {% endfor %}
+    </main>
 
-			<main>
-				{% include "../components/typography/typography.twig" %}
-				{% include "../components/spaces/spaces.twig" %}
-				{% include "../components/grid/grid.twig" %}
-				{% include "../components/images/images.twig" %}
-				{% include "../components/video/video-docs.twig" %}
-				{% include "../components/editorial/editorial-docs.twig" %}
-				{% include "../components/listing-post/listing-post-docs.twig" %}
-				{# {% include "../../src/components/gallery/gallery.twig" %} #}
-			</main>
-
-			{% include "../../src/components/footer/footer.twig" %}
-		</div>
-
-		<script type="module" src="/main.js"></script>
-	</body>
+    <div class="container my-0">
+      {% include "../../src/components/footer/footer.twig" %}
+    </div>
+    <script type="module" src="/main.js"></script>
+  </body>
 </html>

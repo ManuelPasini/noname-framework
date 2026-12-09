@@ -1,83 +1,10 @@
-@use "../../../src/scss/typography" as *;
-
-.documentation-section {
-    border-top: 1px solid #ccc;
-    padding-block: var(--space-lg);
-
-
-}
-
-.documentation-section__intro {
-    margin-bottom: var(--space-md);
-}
-
-
 .typography__examples {
-    display: grid;
-    gap: var(--space-sm);
-
-    p:not(.txt-example) {
-        margin-bottom: 0;
-        color:#f00;
-        font-weight: 700;
-    }
-}
-
-.typography__examples>div:not(:last-child) {
-    border-bottom: 1px solid #e5e5e5;
-    padding-bottom: var(--space-sm);
-}
-
-.typography__examples ul {
-    margin-block: 0;
-    padding-left: 1.25em;
-}
-
-.typography__code {
-    margin: 0;
-    padding: var(--space-sm);
-    overflow-x: auto;
-    background: #f8f9fa;
-    margin-bottom: var(--space-sm);
-}
-
-.typography__mixin-parameters {
-    display: grid;
-    gap: var(--space-2xs);
-    margin: 0;
-}
-
-.typography__mixin-parameters > div {
-    display: grid;
-    grid-template-columns: minmax(9rem, 15rem) 1fr;
-    gap: var(--space-xs);
-}
-
-.typography__mixin-parameters dt,
-.typography__mixin-parameters dd {
-    margin: 0;
-}
-
-@media (max-width: 576px) {
-    .typography__mixin-parameters > div {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-}
-
-.typography__note {
-    margin-top: var(--space-sm);
-}
-
-.documentation-section {
-  .typography__examples {
-    [class*="text-"] {
-    
-    }
+  > div {
+    border: 1px solid var(--docs-line);
+    overflow-wrap: anywhere;
   }
-}
 
-.red {
-    color: #f00;
-    font-weight: 700;
+  code {
+    color: var(--docs-muted);
+  }
 }

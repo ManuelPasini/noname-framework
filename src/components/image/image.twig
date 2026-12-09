@@ -1,0 +1,21 @@
+{# image: { src, alt, class, fit, loading, width, height, srcset, sizes, mobile: { src, srcset, sizes } } #}
+{% set mobileSrcset = image.mobile.srcset|default(image.mobile.src|default('')) %}
+<div class="media{% if image.class %} {{ image.class|escape('html_attr') }}{% endif %}">
+  {% if image.src %}
+    {% if mobileSrcset %}
+      <picture>
+        <source media="(width < 768px)" srcset="{{ mobileSrcset|escape('html_attr') }}"{% if image.mobile.sizes %} sizes="{{ image.mobile.sizes|escape('html_attr') }}"{% endif %}>
+    {% endif %}
+    <img src="{{ image.src|escape('html_attr') }}"
+      alt="{{ image.alt|default('')|escape('html_attr') }}"
+      class="{{ image.fit|default('object-cover')|escape('html_attr') }}"
+      loading="{{ image.loading == 'eager' ? 'eager' : 'lazy' }}" decoding="async"
+      {% if image.width %}width="{{ image.width|escape('html_attr') }}"{% endif %}
+      {% if image.height %}height="{{ image.height|escape('html_attr') }}"{% endif %}
+      {% if image.srcset %}srcset="{{ image.srcset|escape('html_attr') }}"{% endif %}
+      {% if image.sizes %}sizes="{{ image.sizes|escape('html_attr') }}"{% endif %}>
+    {% if mobileSrcset %}
+      </picture>
+    {% endif %}
+  {% endif %}
+</div>

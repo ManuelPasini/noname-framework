@@ -1,4 +1,4 @@
-# Stato attuale del tema Pixelcut
+# Stato attuale del tema UncalledFor.
 
 Questo documento descrive il funzionamento attuale del tema WordPress e il percorso dei dati dall’amministrazione al front-end.
 

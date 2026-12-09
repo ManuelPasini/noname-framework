@@ -1,6 +1,6 @@
 # Guida allo sviluppo
 
-Pixelcut è diviso in due ambienti: `src/` e `docs/` per lo sviluppo frontend standalone, `theme/` per l'integrazione WordPress con Timber e ACF.
+Il progetto UncalledFor. è diviso in due ambienti: `src/` e `docs/` per lo sviluppo frontend standalone, `theme/` per l'integrazione WordPress con Timber e Carbon Fields.
 
 ## Frontend standalone
 

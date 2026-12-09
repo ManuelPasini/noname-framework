@@ -1,4 +1,8 @@
-# Pixelcut
+# UncalledFor.
+
+**Nobody asked for it. It works anyway.**
+
+A front-end framework and a modular component system for WordPress.
 
 Il progetto contiene il framework frontend, la sua documentazione e il tema WordPress. WordPress resta installato separatamente in `C:\xampp\htdocs\pixelcut-wp`.
 
@@ -69,7 +73,7 @@ La struttura del tema non configura il database e non installa WordPress o plugi
 
 1. Avvia Apache e MySQL nel pannello XAMPP, crea un database dedicato e completa l'installazione WordPress.
 2. Installa Composer, quindi esegui `composer install --working-dir=theme`. Al primo avvio verra creato `theme/composer.lock`: va conservato in Git. Timber e una dipendenza Composer del tema, non un plugin WordPress.
-3. Esegui `npm run build:theme`, collega il tema e attiva Pixelcut da Aspetto > Temi.
+3. Esegui `npm run build:theme`, collega il tema e attiva UncalledFor. da Aspetto > Temi.
 4. Modifica una pagina: nel pannello Componenti pagina puoi aggiungere e riordinare Text ed Editorial. Per renderla la homepage, selezionala in Impostazioni > Lettura.
 
 Il flusso è: campo Complex di Carbon Fields della pagina -> `theme/page.php` -> `theme/views/page.twig` -> componenti Twig. La homepage passa da `theme/front-page.php` e usa gli stessi componenti.
@@ -79,3 +83,5 @@ Il flusso è: campo Complex di Carbon Fields della pagina -> `theme/page.php` ->
 Versionare `src`, `docs`, i file sorgente del tema, script, configurazioni e lockfile. `node_modules`, `vendor`, build e strumenti temporanei sono esclusi da Git. La cartella WordPress e il database sono fuori dal repository: contenuti, caricamenti e configurazione richiedono un backup separato.
 
 Il video dimostrativo Flower proviene dagli [esempi MDN](https://interactive-examples.mdn.mozilla.net/pages/tabbed/video.html).
+
+Demo photography: [Yosemite Valley by Ted Wakabayashi](https://commons.wikimedia.org/wiki/File:Tunnel_view,_Yosemite.jpg), [Hoh Rain Forest by Olympic National Park](https://commons.wikimedia.org/wiki/File:Hoh_moss_lichen_canopy_tree_rainforest_cbubar_2015_(22656711307).jpg), and [Grand Prismatic Spring by Jim Peaco / NPS](https://commons.wikimedia.org/wiki/File:Grand_prismatic_spring.jpg).

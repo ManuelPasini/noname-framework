@@ -1,7 +1,7 @@
 {
-  "name": "pixelcut-framework",
+  "name": "uncalledfor",
   "version": "1.0.0",
-  "description": "A modular frontend starting point built with Twig, SCSS and JavaScript.",
+  "description": "A front-end framework and a modular component system for WordPress.",
   "main": "index.js",
   "scripts": {
     "render": "node scripts/render-pages.js",
@@ -9,6 +9,7 @@
     "dev": "vite",
     "build": "npm run build:docs && npm run build:theme",
     "build:docs": "npm run render && vite build",
+    "build:vercel": "npm run build:docs -- --base=/UncalledFor/ --outDir=../dist/vercel/UncalledFor",
     "build:theme": "vite build --config vite.theme.config.js",
     "watch:theme": "vite build --config vite.theme.config.js --watch",
     "preview": "vite preview"

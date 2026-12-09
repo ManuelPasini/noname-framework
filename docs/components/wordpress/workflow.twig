@@ -1,0 +1,10 @@
+<p class="wordpress-intro text-lg mt-0 mb-lg">A modular WordPress theme with reusable Twig components and editor-configurable fields. The theme and framework keep templates, styles, scripts, and field definitions separate, so you can extend components and utilities consistently.</p>
+
+<div class="wordpress-workflow text-sm mb-lg p-md">
+  <h3 class="text-sm" id="wordpress-workflow-title">How it works</h3>
+  <ol class="grid gap-sm mt-sm mb-0" aria-labelledby="wordpress-workflow-title">
+    <li><strong>npm and Vite.</strong> Install front-end dependencies with <code>npm install</code>. <code>npm run build:theme</code> builds SCSS and JavaScript into <code>theme/assets</code> and copies Twig templates from <code>src/components</code> to <code>theme/components</code>.</li>
+    <li><strong>Composer and Carbon Fields.</strong> <code>composer install --working-dir=theme</code> installs Timber and Carbon Fields in the theme. Use the page editor’s component panel to add, configure, and reorder blocks.</li>
+    <li><strong>Timber and Twig.</strong> The theme passes saved field data to Timber. Twig renders HTML using the same component templates as the demos below.</li>
+  </ol>
+</div>

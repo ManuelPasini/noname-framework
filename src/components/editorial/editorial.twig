@@ -13,9 +13,9 @@
 <div class="editorial__layout {{ width|escape('html_attr') }} grid grid-cols-1 grid-cols-md-12 align-center gap-0 my-3xl">
   {% if text_first %}{{ copy|raw }}{% endif %}
   {% if component.image.src %}
-    <div class="editorial__media {{ image_class }} media {{ ratio|escape('html_attr') }} overflow-hidden">
-      <img class="object-cover" src="{{ component.image.src|escape('html_attr') }}" alt="{{ component.image.alt|default('')|escape('html_attr') }}" loading="lazy" decoding="async">
-    </div>
+    {% include 'image/image.twig' with { image: component.image|merge({
+      class: 'editorial__media ' ~ image_class ~ ' ' ~ ratio ~ ' overflow-hidden'
+    }) } only %}
   {% endif %}
   {% if not text_first %}{{ copy|raw }}{% endif %}
 </div>

@@ -1,28 +1,26 @@
-<section class="documentation-section listing-post">
-  {% include '../../../src/components/listing-post/listing-post.twig' with { component: {
-    title: 'Ultimi articoli',
+{% include '../../../src/components/listing-post/listing-post.twig' with { component: {
+    title: 'Latest posts',
     posts: [
       {
-        title: 'Uno sguardo ai nuovi progetti',
+        title: 'Recent projects',
         url: '#listing-post-projects',
-        excerpt: 'Idee, dettagli e appunti dai progetti a cui stiamo lavorando.',
-        date: '30 ottobre 2026', datetime: '2026-10-30',
-        image: { src: '/images/demo-1.jpg', alt: 'Composizione geometrica su fondo blu' }
+        excerpt: 'Design notes from current projects.',
+        date: 'October 30, 2026', datetime: '2026-10-30',
+        image: { src: '/images/yosemite.jpg', alt: 'Yosemite Valley from Tunnel View' }
       },
       {
-        title: 'Il valore delle cose semplici',
+        title: 'Designing for simplicity',
         url: '#listing-post-simple',
-        excerpt: 'Un approccio essenziale per lasciare spazio alle immagini e alle storie.',
-        date: '28 ottobre 2026', datetime: '2026-10-28',
-        image: { src: '/images/demo-2.jpg', alt: 'Composizione geometrica su fondo viola' }
+        excerpt: 'A minimal layout for images and stories.',
+        date: 'October 28, 2026', datetime: '2026-10-28',
+        image: { src: '/images/hoh-rainforest.jpg', alt: 'Moss-covered branches in the Hoh Rain Forest' }
       },
       {
-        title: 'Appunti dal nostro studio',
+        title: 'Studio notes',
         url: '#listing-post-studio',
-        excerpt: 'Una raccolta di spunti e riflessioni sul nostro lavoro quotidiano.',
-        date: '25 ottobre 2026', datetime: '2026-10-25',
-        image: { src: '/images/demo-3.jpg', alt: 'Composizione geometrica su fondo verde' }
+        excerpt: 'Observations from our day-to-day work.',
+        date: 'October 25, 2026', datetime: '2026-10-25',
+        image: { src: '/images/grand-prismatic-spring.jpg', alt: 'Aerial view of Grand Prismatic Spring in Yellowstone' }
       }
     ]
   } } only %}
-</section>
