@@ -1,18 +1,38 @@
-{% for section in page.sections %}
-  <section class="docs-section--{{ section.id }} pt-2xl" id="{{ section.id }}" aria-labelledby="{{ section.id }}-title">
-    <div class="container my-0 grid grid-cols-1 grid-cols-lg-12 gap-xl">
-      <nav class="docs-nav docs-sidebar col-span-lg-2 text-sm" aria-label="On this page">
-        <p class="weight-700 mt-0 mb-sm">On this page</p>
-        <div class="docs-sidebar__links flex flex-wrap gap-sm">
-          <a href="#{{ section.id }}">{{ section.title }}</a>
-          {% for feature in section.features %}
-            <a href="#{{ feature.id }}">{{ feature.title }}</a>
-          {% endfor %}
-        </div>
-      </nav>
-      <div class="col-span-lg-10 min-w-0">
+<div class="docs-layout container my-0 grid grid-cols-1 grid-cols-lg-12 gap-xl pt-2xl" data-docs-layout>
+  <button class="docs-sidebar-toggle docs-sidebar-toggle--open" type="button" hidden data-sidebar-open
+    aria-label="Show sidebar" title="Show sidebar" aria-controls="docs-sidebar" aria-expanded="false">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+      <rect x="2" y="4" width="20" height="16" rx="2"/>
+      <path d="M9 4v16m4-12 4 4-4 4"/>
+    </svg>
+  </button>
+  <nav class="docs-nav docs-sidebar col-span-lg-2 text-sm" id="docs-sidebar" aria-label="On this page">
+    <div class="flex align-center justify-between gap-xs mb-sm">
+      <p class="weight-700 m-0">On this page</p>
+      <button class="docs-sidebar-toggle" type="button" hidden data-sidebar-close
+        aria-label="Hide sidebar" title="Hide sidebar" aria-controls="docs-sidebar" aria-expanded="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <path d="M9 4v16m8-12-4 4 4 4"/>
+        </svg>
+      </button>
+    </div>
+    {% for section in page.sections %}
+      <div class="docs-sidebar__links flex flex-wrap gap-sm mb-md">
+        <a class="weight-700" href="#{{ section.id }}">{{ section.title }}</a>
+        {% for feature in section.features %}
+          <a href="#{{ feature.id }}">{{ feature.title }}</a>
+        {% endfor %}
+      </div>
+    {% endfor %}
+    {% if page.integration %}
+      <a class="weight-700" href="#{{ page.integration.id }}">{{ page.integration.title }}</a>
+    {% endif %}
+  </nav>
+  <div class="docs-content col-span-lg-10 min-w-0">
+    {% for section in page.sections %}
+      <section class="docs-section--{{ section.id }} mb-2xl" id="{{ section.id }}" aria-labelledby="{{ section.id }}-title">
         <h2 class="docs-section__title text-3xl mb-md" id="{{ section.id }}-title">{{ section.title }}</h2>
-        {% if section.intro %}{% include section.intro %}{% endif %}
         {% for feature in section.features %}
           <section class="feature grid gap-lg py-2xl" id="{{ feature.id }}" aria-labelledby="{{ feature.id }}-title">
             <div class="feature__intro">
@@ -41,7 +61,13 @@
             </div>
           </section>
         {% endfor %}
-      </div>
-    </div>
-  </section>
-{% endfor %}
+      </section>
+    {% endfor %}
+    {% if page.integration %}
+      <section id="{{ page.integration.id }}" aria-labelledby="{{ page.integration.id }}-title">
+        <h2 class="docs-section__title text-3xl mb-md" id="{{ page.integration.id }}-title">{{ page.integration.title }}</h2>
+        {% include page.integration.template %}
+      </section>
+    {% endif %}
+  </div>
+</div>

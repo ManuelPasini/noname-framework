@@ -6,7 +6,7 @@ export const galleryImages = [
 
 const name = "UncalledFor.";
 
-const frontendFeatures = [
+const foundations = [
   {
     id: "typography", title: "Typography", template: "../components/typography/typography.twig",
     description: "Fluid typography with matching HTML utilities and Sass mixins.",
@@ -24,18 +24,15 @@ const frontendFeatures = [
     description: "Mobile-first grids with composable columns, spans, alignment, and gaps.",
     utilities: [".grid-cols-*", ".col-span-*", ".col-start-*", ".grid-auto-*", ".gap-*", ".order-*"],
     code: '<div class="grid grid-cols-1 grid-cols-md-2 gap-sm">\n  <div>First column</div>\n  <div>Second column</div>\n</div>'
-  },
+  }
+];
+
+const primitives = [
   {
     id: "images", title: "Images", template: "../components/images/images.twig",
     description: "Responsive images with aspect ratio, fit, and position controlled by utility classes.",
     utilities: ["image.src", "image.alt", "image.class", "image.fit", "image.srcset", "image.mobile"],
     code: "{% include '../../src/components/image/image.twig' with { image: {\n  src: '/images/yosemite.jpg',\n  alt: 'Yosemite Valley from Tunnel View',\n  class: 'ratio-4-5 ratio-md-16-9'\n} } only %}"
-  },
-  {
-    id: "gallery", title: "Gallery", template: "../components/gallery/gallery-docs.twig",
-    description: "A Swiper gallery with independent navigation and a configurable number of slides on desktop.",
-    utilities: ["gallery.id", "gallery.label", "gallery.images [{ src, alt }]", "gallery.slidesDesktop"],
-    code: "{% include 'gallery/gallery.twig' with { gallery: {\n  id: 'landscapes', label: 'Landscape photographs',\n  images: images, slidesDesktop: 2\n} } only %}"
   },
   {
     id: "video", title: "Video", template: "../components/video/video-docs.twig",
@@ -58,7 +55,13 @@ const textControls = [
   { path: 'alignment', label: 'Alignment', type: 'select', options: ['left', 'center', 'right'] }
 ];
 
-const wordpressComponents = [
+const components = [
+  {
+    id: "header", title: "Header", template: "../components/header/header-docs.twig",
+    description: "Site-wide header with a site name or logo, primary navigation, and submenus.",
+    utilities: ["site", "brand_image", "primary_menu.items", "item.children"],
+    code: "{% include 'header/header.twig' with {\n  site: site,\n  brand_image: brand_image,\n  primary_menu: primary_menu\n} only %}"
+  },
   {
     id: "text", title: "Text", template: "../components/text/text-docs.twig",
     description: "Title, subtitle, and rich text with configurable width and alignment.",
@@ -70,22 +73,6 @@ const wordpressComponents = [
         width: 'content-width-8', alignment: 'left', embedded: false
       },
       controls: textControls
-    }
-  },
-  {
-    id: "full-screen", title: "Full Screen", template: "../components/full-screen/full-screen-docs.twig",
-    description: "Full-screen section with a background image and a Text overlay.",
-    utilities: ["component.background_image.src", "component.text", ".full-screen", ".h-screen"],
-    playground: {
-      defaults: {
-        background_image: { src: galleryImages[0].src },
-        text: {
-          title: 'A full-screen section', subtitle: 'Text over a background image',
-          rich_text: '<p>Layer <strong>formatted text</strong> over a photograph with the <a href="#text">Text component</a>.</p>',
-          width: 'content-width-full', alignment: 'center', embedded: true
-        }
-      },
-      controls: textControls.map(control => ({ ...control, path: 'text.' + control.path }))
     }
   },
   {
@@ -111,36 +98,57 @@ const wordpressComponents = [
     }
   },
   {
+    id: "full-screen", title: "Full Screen", template: "../components/full-screen/full-screen-docs.twig",
+    description: "Full-screen section with a background image and a Text overlay.",
+    utilities: ["component.background_image.src", "component.text", ".full-screen", ".h-screen"],
+    playground: {
+      defaults: {
+        background_image: { src: galleryImages[0].src },
+        text: {
+          title: 'A full-screen section', subtitle: 'Text over a background image',
+          rich_text: '<p>Layer <strong>formatted text</strong> over a photograph with the <a href="#text">Text component</a>.</p>',
+          width: 'content-width-full', alignment: 'center', embedded: true
+        }
+      },
+      controls: textControls.map(control => ({ ...control, path: 'text.' + control.path }))
+    }
+  },
+  {
     id: "listing-post", title: "Listing Post", template: "../components/listing-post/listing-post-docs.twig",
     description: "Post cards with image, date, title, and excerpt in a one- to three-column grid.",
     utilities: ["component.title", "component.posts", ".grid-cols-md-2", ".grid-cols-lg-3"],
     code: "{% include '../../src/components/listing-post/listing-post.twig' with { component: {\n  title: 'Latest posts',\n  posts: posts\n} } only %}"
   },
   {
-    id: "header", title: "Header", template: "../components/header/header-docs.twig",
-    description: "Site-wide header with a site name or logo, primary navigation, and submenus.",
-    utilities: ["site", "brand_image", "primary_menu.items", "item.children"],
-    code: "{% include 'header/header.twig' with {\n  site: site,\n  brand_image: brand_image,\n  primary_menu: primary_menu\n} only %}"
+    id: "gallery", title: "Gallery", template: "../components/gallery/gallery-docs.twig",
+    description: "A Swiper gallery with independent navigation and a configurable number of slides on desktop.",
+    utilities: ["gallery.id", "gallery.label", "gallery.images [{ src, alt }]", "gallery.slidesDesktop"],
+    code: "{% include 'gallery/gallery.twig' with { gallery: {\n  id: 'landscapes', label: 'Landscape photographs',\n  images: images, slidesDesktop: 2\n} } only %}"
+  }
+];
+
+export const documentationPages = [
+  {
+    output: "index.html", label: "Framework", heading: name, anchor: "framework",
+    sections: [
+      { id: "foundations", title: "Foundations", features: foundations },
+      { id: "primitives", title: "Primitives", features: primitives }
+    ]
+  },
+  {
+    output: "components.html", label: "Components", heading: "Components",
+    sections: [{ id: "components", title: "Component library", features: components }],
+    integration: { id: "wordpress", title: "WordPress integration", template: "../components/wordpress/workflow.twig" }
   }
 ];
 
 export const pageDefaults = {
   name,
-  sections: [
-    {
-      id: "framework", title: "Front-end Framework", features: frontendFeatures,
-      output: "index.html", label: "Framework", heading: name
-    },
-    {
-      id: "wordpress", title: "WordPress integration", features: wordpressComponents,
-      output: "components.html", label: "Components", heading: "Components",
-      intro: "../components/wordpress/workflow.twig"
-    }
-  ],
+  sections: documentationPages.flatMap(page => page.sections),
   tagline: "Nobody asked for it. It works anyway.",
   htmlLang: "en",
   locale: "en_US",
-  description: "A front-end framework and a modular component system for WordPress.",
+  description: "A front-end framework and a library of reusable Twig components with optional WordPress integration.",
   keywords: "frontend framework, Twig, SCSS, JavaScript, UI components",
   schema: { name, inLanguage: "en-US" }
 };

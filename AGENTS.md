@@ -26,6 +26,13 @@ Queste convenzioni valgono in tutto il repository. Prima di intervenire, leggi i
 - Seleziona tutte le radici tramite attributi `data-*`. Cerca pulsanti, media e navigazione dentro ciascuna radice, come in `swiper.js`. Isola stato e listener per istanza, evita doppie inizializzazioni e gestisci radici o controlli assenti.
 - Usa elementi semantici, titoli coerenti, controlli con nome accessibile, tastiera e focus visibile. Evita ID duplicati. Fornisci alt descrittivi alle immagini informative e alt vuoto agli sfondi decorativi. Conserva i controlli nativi se il player personalizzato fallisce. Rispetta le preferenze di movimento ridotto per le animazioni.
 
+## Classificazione in docs/content/site.js
+
+- **Foundations** definisce il linguaggio di composizione. Inserisci in `foundations` le regole e le utility fondamentali, come Typography, Spacing e Grid.
+- **Primitives** fornisce elementi atomici riutilizzabili. Inserisci in `primitives` Images, Video e in futuro eventuali Button e Link.
+- **Components** raccoglie composizioni funzionali ed editoriali. Inserisci in `components` Header, Text, Editorial, Full Screen, Listing Post, Gallery e le future composizioni.
+- Classifica ogni elemento una sola volta in base alla sua funzione. WordPress costituisce un livello di integrazione opzionale. La disponibilità in Carbon Fields non determina la categoria. Mantieni i Twig indipendenti dal CMS e registra i blocchi nell'editor solo quando richiesto.
+
 ## Componenti di pagina WordPress
 
 - Per un tipo selezionabile crea `theme/inc/components/<id>.php` e aggiungi il relativo `require` in `theme/inc/components.php` con la stessa chiave. Mantieni stabili chiavi e nomi dei campi. Non registrare separatamente i parziali interni.
@@ -35,7 +42,7 @@ Queste convenzioni valgono in tutto il repository. Prima di intervenire, leggi i
 ## Pagine della documentazione standalone
 
 - Mantieni direttamente in `docs/templates/` solo i punti di ingresso delle pagine. `discoverPages()` genera un output HTML per ogni Twig a questo livello. `index.twig` ospita l'introduzione e il manifesto di Framework. `components.twig` introduce la libreria Components.
-- In `docs/content/site.js` aggiungi le utility e le demo del framework a `frontendFeatures` e i blocchi della libreria a `wordpressComponents`. Mantieni l'associazione tra sezione e file HTML in `pageDefaults.sections`. Il renderer filtra per `output` e ricava le voci di navigazione da `label`.
+- In `documentationPages` associa Foundations e Primitives a Framework e la libreria a Components. Mantieni una sola navigazione locale per pagina, raggruppata per sezione. Usa `integration` per la guida WordPress separata dalle demo. `pageDefaults.sections` è derivato dalle pagine e condiviso con il Playground.
 - Riusa `docs/layouts/base.twig` per head, header, navigazione principale e footer. Mantieni in `docs/components/sections.twig` la navigazione locale e il ciclo delle feature, incluse le varianti dei playground. Per gli spostamenti tra pagine usa link relativi come `components.html#editorial`. Conserva `aria-current="page"` e ancore univoche.
 - Esegui `node --test scripts/docs-pages.test.js` e controlla entrambe le pagine in Vite, nella build statica e sotto `/UncalledFor/`. Verifica la navigazione laterale su desktop e il suo posizionamento sopra il contenuto su mobile.
 

@@ -2,23 +2,53 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { discoverPages } from './discover-pages.js';
-import { pageDefaults } from '../docs/content/site.js';
 import './render-pages.js';
 
 const pages = new Map(discoverPages().map(({ output }) => [
   output, readFileSync(new URL('../docs/' + output, import.meta.url), 'utf8')
 ]));
 
-test('each page renders only its own features and one active navigation link', () => {
-  for (const section of pageDefaults.sections) {
-    const html = pages.get(section.output);
-    assert.ok(html, section.output);
-    const features = [...html.matchAll(/<section class="feature [^"]*" id="([^"]+)"/g)];
-    assert.deepEqual(features.map(match => match[1]), section.features.map(feature => feature.id));
+test('two pages share one main navigation and group their local links by architectural level', () => {
+  const expected = {
+    'index.html': {
+      foundations: ['typography', 'spacing', 'grid'],
+      primitives: ['images', 'video']
+    },
+    'components.html': {
+      components: ['header', 'text', 'editorial', 'full-screen', 'listing-post', 'gallery']
+    }
+  };
+  assert.equal(pages.size, 2);
+  for (const [file, groups] of Object.entries(expected)) {
+    const html = pages.get(file);
+    const nav = [...html.matchAll(/<nav\b[^>]*>([\s\S]*?)<\/nav>/g)];
+    assert.deepEqual([...nav[0][1].matchAll(/href="([^"]+)"/g)].map(m => m[1]), Object.keys(expected));
+    assert.equal(html.match(/aria-label="On this page"/g).length, 1);
+    const links = Object.entries(groups).flatMap(([id, features]) => [id, ...features]);
+    if (file === 'components.html') links.push('wordpress');
+    assert.deepEqual([...nav[1][1].matchAll(/href="#([^"]+)"/g)].map(m => m[1]), links);
+    const sections = html.split('<section class="docs-section--').slice(1);
+    assert.equal(sections.length, Object.keys(groups).length);
+    for (const [index, [id, ids]] of Object.entries(groups).entries()) {
+      assert.ok(sections[index].startsWith(id));
+      const features = [...sections[index].matchAll(/<section class="feature [^"]*" id="([^"]+)"/g)];
+      assert.deepEqual(features.map(match => match[1]), ids);
+    }
     const active = [...html.matchAll(/<a href="([^"]+)" aria-current="page">/g)];
-    assert.deepEqual(active.map(match => match[1]), [section.output]);
-    for (const feature of section.features) assert.ok(html.includes('href="#' + feature.id + '"'));
-    for (const output of pages.keys()) assert.ok(html.includes('href="' + output + '"'));
+    assert.deepEqual(active.map(match => match[1]), [file]);
+  }
+});
+
+test('sidebar links remain available and both toggle buttons start hidden without JavaScript', () => {
+  for (const html of pages.values()) {
+    const sidebar = html.match(/<nav[^>]*id="docs-sidebar"[^>]*>/)[0];
+    assert.doesNotMatch(sidebar, /\bhidden\b/);
+    for (const action of ['open', 'close']) {
+      const button = html.match(new RegExp('<button[^>]*data-sidebar-' + action + '[^>]*>'))[0];
+      assert.match(button, /\bhidden\b/);
+      assert.match(button, /aria-controls="docs-sidebar"/);
+      assert.match(button, /aria-label="(Show|Hide) sidebar"/);
+    }
   }
 });
 
@@ -40,12 +70,13 @@ test('the manifesto stays on Framework and the workflow and playgrounds stay on 
   const home = pages.get('index.html');
   const library = pages.get('components.html');
   assert.match(home, /docs-hero__statement/);
-  assert.doesNotMatch(home, /data-playground=|wordpress-workflow-title/);
-  assert.doesNotMatch(library, /docs-hero__statement|data-gallery/);
+  assert.doesNotMatch(home, /data-playground=|wordpress-workflow-title|data-gallery/);
+  assert.doesNotMatch(library, /docs-hero__statement/);
+  assert.match(library, /data-gallery/);
   assert.match(library, /wordpress-workflow-title/);
   const demos = [...library.matchAll(/data-playground="([^"]+)" data-index="(\d+)"/g)];
   assert.deepEqual(demos.map(match => match.slice(1)), [
-    ['text', '0'], ['full-screen', '0'], ['editorial', '0']
+    ['text', '0'], ['editorial', '0'], ['full-screen', '0']
   ]);
 });
 

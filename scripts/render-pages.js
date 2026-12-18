@@ -1,11 +1,11 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import Twig from "twig";
-import { galleryImages, pageDefaults } from "../docs/content/site.js";
+import { documentationPages, galleryImages, pageDefaults } from "../docs/content/site.js";
 import { discoverPages } from "./discover-pages.js";
 
 const root = resolve(import.meta.dirname, "../docs");
-const navigation = pageDefaults.sections.map(({ output, label }) => ({ output, label }));
+const navigation = documentationPages.map(({ output, label }) => ({ output, label }));
 
 const isMultiline = control => ['textarea', 'rich_text'].includes(control.type);
 
@@ -22,14 +22,12 @@ for (const feature of pageDefaults.sections.flatMap(section => section.features)
 }
 
 await Promise.all(discoverPages().map(async ({ template, output: outputName }) => {
-  const sections = pageDefaults.sections.filter(section => section.output === outputName);
-  if (!sections.length) throw new Error(`Missing documentation section for ${outputName}`);
+  const definition = documentationPages.find(item => item.output === outputName);
+  if (!definition) throw new Error(`Missing documentation page for ${outputName}`);
   const page = {
     ...pageDefaults,
-    sections,
-    heading: sections[0].heading,
-    title: `${sections[0].label} — ${pageDefaults.name}`,
-    output: outputName,
+    ...definition,
+    title: `${definition.label} — ${pageDefaults.name}`,
     url: outputName
   };
   const pageTemplate = Twig.twig({

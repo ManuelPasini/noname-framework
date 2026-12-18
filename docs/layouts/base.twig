@@ -14,7 +14,7 @@
       </nav>
     </div>
 
-    <main>
+    <main{% if page.anchor %} id="{{ page.anchor }}"{% endif %}>
       {% include "../components/sections.twig" %}
     </main>
 

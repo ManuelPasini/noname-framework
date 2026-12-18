@@ -17,16 +17,21 @@ Segui le [convenzioni del repository](AGENTS.md). Per installare le dipendenze e
 
 ## Pagine e navigazione
 
-| Pagina | Template | Raccolta in `docs/content/site.js` |
-| --- | --- | --- |
-| Framework · `index.html` | `docs/templates/index.twig` | `frontendFeatures` |
-| Components · `components.html` | `docs/templates/components.twig` | `wordpressComponents` |
+| Pagina | Livello e raccolta in `docs/content/site.js` | Funzione | Demo |
+| --- | --- | --- | --- |
+| Framework · `index.html` | Foundations · `foundations` | Definisce il linguaggio di composizione | Typography, Spacing, Grid |
+| Framework · `index.html` | Primitives · `primitives` | Fornisce elementi atomici riutilizzabili | Images, Video |
+| Components · `components.html` | Components · `components` | Raccoglie composizioni funzionali ed editoriali | Header, Text, Editorial, Full Screen, Listing Post, Gallery |
 
-`scripts/discover-pages.js` individua i Twig direttamente in `docs/templates/`. Il renderer e Vite usano lo stesso elenco. In `scripts/render-pages.js` ogni pagina eredita i metadati generali e riceve in `page.sections` solo le sezioni con `output` corrispondente. La navigazione principale usa `output` e `label` di entrambe le sezioni. `heading` determina il titolo visibile e `intro` permette di includere la guida WordPress.
+Per classificare una nuova voce considera il suo ruolo. Una utility di layout appartiene a Foundations, un futuro Button o Link a Primitives. Gallery combina immagini e navigazione e appartiene a Components. WordPress è un livello di integrazione opzionale. Solo i tipi registrati in `theme/inc/components.php` sono selezionabili in Carbon Fields.
+
+`scripts/discover-pages.js` individua i Twig direttamente in `docs/templates/`. Il renderer e Vite usano lo stesso elenco. `scripts/render-pages.js` cerca la pagina in `documentationPages` tramite `output`. Ogni pagina eredita i metadati generali e definisce `label`, `heading` e `sections`. La navigazione principale elenca le pagine, quella locale raggruppa le feature per sezione. `integration` aggiunge la guida WordPress dopo le demo. Il Playground legge `pageDefaults.sections`, derivato dalle stesse raccolte.
 
 I template estendono `docs/layouts/base.twig` e personalizzano il blocco `introduction`. Il layout comprende head, header, navigazione principale e footer. Il parziale `docs/components/sections.twig` genera i collegamenti locali e tutte le feature. Da `lg` la navigazione resta a lato durante lo scorrimento. Su schermi più piccoli precede il contenuto.
 
-Usa ancore locali come `#gallery` nella stessa pagina e link relativi come `index.html#gallery` o `components.html#text` tra pagine. Questo mantiene il percorso base anche sotto `/UncalledFor/`.
+Il pulsante **Hide sidebar** accanto a **On this page** espande le demo a tutta la larghezza disponibile, mantenendo i margini laterali. Il pulsante fisso **Show sidebar** in alto a sinistra ripristina la navigazione. `docs/js/sidebar.js` cambia il layout senza ricreare le anteprime. Senza JavaScript la navigazione resta visibile e i due pulsanti sono nascosti.
+
+Usa ancore locali come `#primitives` nella stessa pagina e link relativi come `index.html#images` o `components.html#gallery` tra pagine. Questo mantiene il percorso base anche sotto `/UncalledFor/`.
 
 ## Dalla demo al tema
 

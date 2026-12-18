@@ -2,7 +2,7 @@
 
 **Nobody asked for it. It works anyway.**
 
-A front-end framework and a modular component system for WordPress.
+A front-end framework and a library of reusable Twig components with optional WordPress integration.
 
 La documentazione standalone e il tema WordPress condividono i componenti Twig, gli stili SCSS e il JavaScript di `src/`. Puoi sviluppare le demo senza installare WordPress.
 
@@ -19,8 +19,10 @@ Apri l'indirizzo indicato da Vite. `npm run build` genera prima la documentazion
 
 La documentazione è divisa in due pagine.
 
-- **Framework** (`index.html`) contiene l'introduzione, il manifesto e le demo Typography, Spacing, Grid, Images, Gallery e Video.
-- **Components** (`components.html`) illustra l'integrazione con WordPress, Timber e Carbon Fields e raccoglie Text, Full Screen, Editorial, Listing Post e Header. Il [Component Playground](DEVELOPMENT.md#component-playground) permette di modificare le prime tre demo, ripristinare i dati e copiare il JSON. Senza JavaScript restano disponibili anteprime ed esempi statici.
+- **Framework** (`index.html`) presenta il manifesto, le regole di composizione in **Foundations** (Typography, Spacing, Grid) e gli elementi riutilizzabili in **Primitives** (Images, Video).
+- **Components** (`components.html`) raccoglie Header, Text, Editorial, Full Screen, Listing Post e Gallery. Il [Component Playground](DEVELOPMENT.md#component-playground) permette di modificare Text, Editorial e Full Screen, ripristinare i dati e copiare il JSON. Senza JavaScript restano disponibili anteprime ed esempi statici.
+
+La guida all'integrazione con WordPress, Timber e Carbon Fields si trova dopo la libreria. La classificazione dei componenti Twig è indipendente dal CMS.
 
 - [AGENTS.md](AGENTS.md) raccoglie le convenzioni obbligatorie per i componenti.
 - [DEVELOPMENT.md](DEVELOPMENT.md) descrive comandi, verifiche e distribuzione.
