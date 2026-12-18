@@ -32,6 +32,13 @@ Queste convenzioni valgono in tutto il repository. Prima di intervenire, leggi i
 - Restituisci `fields` con i campi Carbon Fields e `normalize` con firma `static function (array $data): array`. Usa quando necessario `label`, `template`, `section_class` e `full_bleed`. Lascia a `functions.php` la registrazione nel Complex e a `page.php` la selezione tramite `_type`.
 - Nel normalizzatore applica tipi, valori predefiniti e liste di valori ammessi per le opzioni. Risolvi gli ID media in dati per Twig, gestendo allegati mancanti. Per composizioni riusa anche campi e normalizzatore del figlio, come in `full-screen.php`. Non aggiungere rami dedicati nel ciclo di pagina.
 
+## Pagine della documentazione standalone
+
+- Mantieni direttamente in `docs/templates/` solo i punti di ingresso delle pagine. `discoverPages()` genera un output HTML per ogni Twig a questo livello. `index.twig` ospita l'introduzione e il manifesto di Framework. `components.twig` introduce la libreria Components.
+- In `docs/content/site.js` aggiungi le utility e le demo del framework a `frontendFeatures` e i blocchi della libreria a `wordpressComponents`. Mantieni l'associazione tra sezione e file HTML in `pageDefaults.sections`. Il renderer filtra per `output` e ricava le voci di navigazione da `label`.
+- Riusa `docs/layouts/base.twig` per head, header, navigazione principale e footer. Mantieni in `docs/components/sections.twig` la navigazione locale e il ciclo delle feature, incluse le varianti dei playground. Per gli spostamenti tra pagine usa link relativi come `components.html#editorial`. Conserva `aria-current="page"` e ancore univoche.
+- Esegui `node --test scripts/docs-pages.test.js` e controlla entrambe le pagine in Vite, nella build statica e sotto `/UncalledFor/`. Verifica la navigazione laterale su desktop e il suo posizionamento sopra il contenuto su mobile.
+
 ## Component Playground nella documentazione
 
 - Per una demo interattiva dichiara `playground.defaults`, `playground.controls` e, se utili, `playground.variants` sulla feature in `docs/content/site.js`. Ogni variante è un oggetto completo. Il renderer genera `code` dai valori iniziali e dal Twig della demo. Non duplicare questi dati nel template o nella stringa di esempio.

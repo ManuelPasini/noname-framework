@@ -1,3 +1,5 @@
+@use "sass:map";
+@use "../../src/scss/settings";
 @use "../components/typography/typography";
 @use "../components/spaces/spaces";
 @use "../components/grid/grid";
@@ -47,7 +49,7 @@ html.scroll-down .header-preview > .site-header-wrapper {
     color: var(--docs-ink);
     text-decoration: none;
 
-    &:is(:hover, :focus-visible) {
+    &:is(:hover, :focus-visible, [aria-current="page"]) {
       color: var(--docs-accent);
       text-decoration: underline;
       text-underline-offset: var(--space-xs);
@@ -55,8 +57,22 @@ html.scroll-down .header-preview > .site-header-wrapper {
   }
 }
 
-.docs-nav--features {
-  border-top: 0;
+.docs-sidebar {
+  border: 0;
+  align-self: start;
+
+  @media (min-width: map.get(settings.$breakpoints, lg)) {
+    position: sticky;
+    top: var(--space-lg);
+    max-height: calc(100dvh - 2 * var(--space-lg));
+    overflow-y: auto;
+
+    .docs-sidebar__links {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+    }
+  }
 }
 
 .docs-section__title {

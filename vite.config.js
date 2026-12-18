@@ -12,6 +12,7 @@ function twigWatcher() {
         configureServer(server) {
             server.watcher.add([
                 resolve(__dirname, 'docs/templates'),
+                resolve(__dirname, 'docs/layouts'),
                 resolve(__dirname, 'docs/components'),
                 resolve(__dirname, 'src/components')
             ])

@@ -5,6 +5,7 @@ import { galleryImages, pageDefaults } from "../docs/content/site.js";
 import { discoverPages } from "./discover-pages.js";
 
 const root = resolve(import.meta.dirname, "../docs");
+const navigation = pageDefaults.sections.map(({ output, label }) => ({ output, label }));
 
 // Show the actual demo wrapper and its data, including when JavaScript is disabled.
 for (const feature of pageDefaults.sections.flatMap(section => section.features)) {
@@ -15,20 +16,27 @@ for (const feature of pageDefaults.sections.flatMap(section => section.features)
 }
 
 await Promise.all(discoverPages().map(async ({ template, output: outputName }) => {
+  const sections = pageDefaults.sections.filter(section => section.output === outputName);
+  if (!sections.length) throw new Error(`Missing documentation section for ${outputName}`);
   const page = {
     ...pageDefaults,
+    sections,
+    heading: sections[0].heading,
+    title: `${sections[0].label} — ${pageDefaults.name}`,
     output: outputName,
-    url: outputName === "index.html" ? "/" : `/${outputName}`
+    url: outputName
   };
   const pageTemplate = Twig.twig({
     path: template,
     base: resolve(root, "../src/components"),
-    async: false
+    async: false,
+    rethrow: true
   });
   const schemaJson = JSON.stringify({
     "@context": "https://schema.org",
-    "@type": "WebSite",
+    "@type": "WebPage",
     ...page.schema,
+    name: page.title,
     url: page.url,
     description: page.description
   });
@@ -37,6 +45,7 @@ await Promise.all(discoverPages().map(async ({ template, output: outputName }) =
   await mkdir(dirname(output), { recursive: true });
   await writeFile(output, pageTemplate.render({
     page,
+    navigation,
     schemaJson,
     gallery: {
       id: "documentation-gallery",

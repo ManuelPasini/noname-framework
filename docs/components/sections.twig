@@ -1,0 +1,47 @@
+{% for section in page.sections %}
+  <section class="docs-section--{{ section.id }} pt-2xl" id="{{ section.id }}" aria-labelledby="{{ section.id }}-title">
+    <div class="container my-0 grid grid-cols-1 grid-cols-lg-12 gap-xl">
+      <nav class="docs-nav docs-sidebar col-span-lg-2 text-sm" aria-label="On this page">
+        <p class="weight-700 mt-0 mb-sm">On this page</p>
+        <div class="docs-sidebar__links flex flex-wrap gap-sm">
+          <a href="#{{ section.id }}">{{ section.title }}</a>
+          {% for feature in section.features %}
+            <a href="#{{ feature.id }}">{{ feature.title }}</a>
+          {% endfor %}
+        </div>
+      </nav>
+      <div class="col-span-lg-10 min-w-0">
+        <h2 class="docs-section__title text-3xl mb-md" id="{{ section.id }}-title">{{ section.title }}</h2>
+        {% if section.intro %}{% include section.intro %}{% endif %}
+        {% for feature in section.features %}
+          <section class="feature grid gap-lg py-2xl" id="{{ feature.id }}" aria-labelledby="{{ feature.id }}-title">
+            <div class="feature__intro">
+              <h3 class="text-2xl mb-sm" id="{{ feature.id }}-title">{{ feature.title }}</h3>
+              <p class="m-0">{{ feature.description }}</p>
+            </div>
+            <div class="feature__body">
+              <h4 class="text-sm mb-sm">Utilities and API</h4>
+              <ul class="feature__utilities flex flex-wrap gap-xs mt-0 mb-lg p-0 text-xs">
+                {% for utility in feature.utilities %}
+                  <li class="py-xs px-sm"><code>{{ utility }}</code></li>
+                {% endfor %}
+              </ul>
+              <h4 class="text-sm mb-sm">Example</h4>
+              <pre class="feature-code text-xs mt-0 mx-0 mb-md p-md"><code>{{ feature.code|escape }}</code></pre>
+              <div class="feature__example">
+                {% if feature.playground %}
+                  {% include "../components/playground.twig" with { feature: feature, component: feature.playground.defaults, index: 0 } only %}
+                  {% for variant in feature.playground.variants %}
+                    {% include "../components/playground.twig" with { feature: feature, component: variant, index: loop.index } only %}
+                  {% endfor %}
+                {% else %}
+                  {% include feature.template %}
+                {% endif %}
+              </div>
+            </div>
+          </section>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endfor %}

@@ -15,11 +15,24 @@ Segui le [convenzioni del repository](AGENTS.md). Per installare le dipendenze e
 | `npm run watch:theme` | Mantiene attiva la build del tema durante le modifiche. |
 | `npm run build` | Esegue in sequenza le build docs e tema. |
 
+## Pagine e navigazione
+
+| Pagina | Template | Raccolta in `docs/content/site.js` |
+| --- | --- | --- |
+| Framework · `index.html` | `docs/templates/index.twig` | `frontendFeatures` |
+| Components · `components.html` | `docs/templates/components.twig` | `wordpressComponents` |
+
+`scripts/discover-pages.js` individua i Twig direttamente in `docs/templates/`. Il renderer e Vite usano lo stesso elenco. In `scripts/render-pages.js` ogni pagina eredita i metadati generali e riceve in `page.sections` solo le sezioni con `output` corrispondente. La navigazione principale usa `output` e `label` di entrambe le sezioni. `heading` determina il titolo visibile e `intro` permette di includere la guida WordPress.
+
+I template estendono `docs/layouts/base.twig` e personalizzano il blocco `introduction`. Il layout comprende head, header, navigazione principale e footer. Il parziale `docs/components/sections.twig` genera i collegamenti locali e tutte le feature. Da `lg` la navigazione resta a lato durante lo scorrimento. Su schermi più piccoli precede il contenuto.
+
+Usa ancore locali come `#gallery` nella stessa pagina e link relativi come `index.html#gallery` o `components.html#text` tra pagine. Questo mantiene il percorso base anche sotto `/UncalledFor/`.
+
 ## Dalla demo al tema
 
 1. Definisci i dati del componente in `src/components/<id>/<id>.twig`. Per un esempio di composizione confronta Full screen con Text. Usa le utility di `src/scss/` e registra eventuali stili specifici con `@use` in `src/scss/index.scss`. Collega i moduli interattivi in `src/js/main.js`, condiviso tramite `docs/main.js`.
 2. Prepara la demo in `docs/components/`. Il renderer usa `src/components/` come base per gli include condivisi. Metti i media in `docs/public/` e gli stili esclusivi delle demo in `docs/scss/` o nei relativi componenti docs.
-3. In `docs/content/site.js` scegli `frontendFeatures` per il framework o `wordpressComponents` per il tema. Copia la struttura di una voce analoga. `docs/templates/index.twig` ricava navigazione, descrizione, utility, codice ed esempio da `page.sections` e include `feature.template`.
+3. In `docs/content/site.js` scegli la raccolta della pagina e segui la struttura di una voce analoga. Il parziale condiviso include `feature.template` e usa `feature.id` come destinazione della navigazione locale.
 4. Se il blocco deve essere selezionabile nell'editor, aggiungi la definizione e la voce nel [registro del tema](theme/inc/components.php). Confronta il risultato di `normalize` con i dati della demo. Vedi [flusso e opzioni](THEME-STATUS.md).
 5. Con la junction attiva, PHP e `theme/views/` sono letti direttamente da WordPress. Per Twig condivisi e asset avvia `npm run watch:theme` e aggiorna la pagina servita da Apache.
 
@@ -51,7 +64,7 @@ I percorsi indicizzati come `items.0.title` permettono di indirizzare elementi d
 
 ### Rendering e percorsi
 
-`scripts/render-pages.js` produce HTML funzionante anche senza JavaScript. Nel browser `docs/main.js` carica Twig.js e importa i sorgenti Twig come testo tramite `import.meta.glob`. `docs/js/playground.js` li registra prima del rendering in un ambiente Twig isolato con `allowInlineIncludes`. Gli include annidati come `image/image.twig` e `text/text.twig` non richiedono richieste HTTP ai file Twig. Il runtime applica `import.meta.env.BASE_URL` agli attributi `src` e `poster` locali delle anteprime dinamiche.
+`scripts/render-pages.js` produce HTML funzionante anche senza JavaScript. Se la pagina contiene `[data-playground]`, `docs/main.js` carica `docs/playgrounds.js`, che importa Twig.js e i sorgenti Twig come testo tramite `import.meta.glob`. `docs/js/playground.js` li registra prima del rendering in un ambiente Twig isolato con `allowInlineIncludes`. Gli include annidati come `image/image.twig` e `text/text.twig` non richiedono richieste HTTP ai file Twig. Il runtime applica `import.meta.env.BASE_URL` agli attributi `src` e `poster` locali delle anteprime dinamiche.
 
 ## Verifiche
 
@@ -60,10 +73,11 @@ npm run build
 node --test scripts/video.test.js
 node --test scripts/components.test.js
 node --test scripts/playground.test.js
+node --test scripts/docs-pages.test.js
 npm run build:vercel
 ```
 
-Le suite Node coprono Video, Gallery, Header, Footer e il playground. Per il playground confronta anche le demo in Vite e nella build statica servendo `dist/vercel/` come root e aprendo `/UncalledFor/`. Prova con e senza JavaScript, verifica i media dopo una modifica, il Reset di una sola variante e la copia del JSON. Non esiste uno script `npm test`. Per controllare la sintassi dei sorgenti PHP versionati da PowerShell esegui
+Le suite Node coprono Video, Gallery, Header, Footer, playground e pagine generate. Verifica entrambe le direzioni della navigazione in Vite e con `npm run preview`. Per simulare Vercel servi `dist/vercel/` come root e apri `/UncalledFor/` e `/UncalledFor/components.html`. Prova con e senza JavaScript, verifica i media dopo una modifica, il Reset di una sola variante e la copia del JSON. Non esiste uno script `npm test`. Per controllare la sintassi dei sorgenti PHP versionati da PowerShell esegui
 
 ```powershell
 git ls-files 'theme/*.php' | ForEach-Object { php -l $_ }

@@ -73,7 +73,7 @@ const wordpressComponents = [
     }
   },
   {
-    id: "full-screen", title: "Full screen", template: "../components/full-screen/full-screen-docs.twig",
+    id: "full-screen", title: "Full Screen", template: "../components/full-screen/full-screen-docs.twig",
     description: "Full-screen section with a background image and a Text overlay.",
     utilities: ["component.background_image.src", "component.text", ".full-screen", ".h-screen"],
     playground: {
@@ -130,8 +130,15 @@ const wordpressComponents = [
 export const pageDefaults = {
   name,
   sections: [
-    { id: "framework", title: "Front-end Framework", features: frontendFeatures },
-    { id: "wordpress", title: "UncalledFor. WP Theme W.I.P.", features: wordpressComponents }
+    {
+      id: "framework", title: "Front-end Framework", features: frontendFeatures,
+      output: "index.html", label: "Framework", heading: name
+    },
+    {
+      id: "wordpress", title: "WordPress integration", features: wordpressComponents,
+      output: "components.html", label: "Components", heading: "Components",
+      intro: "../components/wordpress/workflow.twig"
+    }
   ],
   tagline: "Nobody asked for it. It works anyway.",
   htmlLang: "en",

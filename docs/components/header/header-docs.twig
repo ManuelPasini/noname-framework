@@ -1,11 +1,11 @@
 <div class="header-preview">
   {% include 'header/header.twig' with {
-    site: { name: page.name, url: '#framework' },
+    site: { name: page.name, url: 'index.html' },
     brand_image: {},
     menu_label: 'Primary navigation',
     primary_menu: { items: [
-      { title: 'Framework', link: '#framework' },
-      { title: 'WordPress Components', link: '#wordpress' }
+      { title: 'Framework', link: 'index.html#framework' },
+      { title: 'Components', link: '#wordpress' }
     ] }
   } only %}
 </div>

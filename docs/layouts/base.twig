@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="{{ page.htmlLang }}">
+  {% include "../components/head/head.twig" %}
+  <body class="docs-page m-0">
+    <div class="container my-0">
+      <header class="docs-hero pt-3xl pb-2xl">
+        <h1 class="text-4xl">{{ page.heading|escape }}</h1>
+        {% block introduction %}{% endblock %}
+      </header>
+      <nav class="docs-nav flex flex-wrap gap-lg py-sm text-sm weight-700" aria-label="Main navigation">
+        {% for item in navigation %}
+          <a href="{{ item.output }}"{% if item.output == page.output %} aria-current="page"{% endif %}>{{ item.label }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+
+    <main>
+      {% include "../components/sections.twig" %}
+    </main>
+
+    <div class="container my-0">
+      {% include 'footer/footer.twig' with { footer: { name: page.name } } only %}
+    </div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
