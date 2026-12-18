@@ -1,10 +1,18 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import Twig from "twig";
 import { galleryImages, pageDefaults } from "../docs/content/site.js";
 import { discoverPages } from "./discover-pages.js";
 
 const root = resolve(import.meta.dirname, "../docs");
+
+// Show the actual demo wrapper and its data, including when JavaScript is disabled.
+for (const feature of pageDefaults.sections.flatMap(section => section.features)) {
+  if (!feature.playground) continue;
+  const wrapper = await readFile(resolve(root, "templates", feature.template), "utf8");
+  const defaults = JSON.stringify(feature.playground.defaults, null, 2);
+  feature.code = `{% set component = ${defaults} %}\n${wrapper.trim()}`;
+}
 
 await Promise.all(discoverPages().map(async ({ template, output: outputName }) => {
   const page = {

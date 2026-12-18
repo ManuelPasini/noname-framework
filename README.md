@@ -17,6 +17,8 @@ npm run dev
 
 Apri l'indirizzo indicato da Vite. `npm run build` genera prima la documentazione in `dist/docs/` e poi gli asset e i template del tema in `theme/assets/` e `theme/components/`. Modifica i sorgenti in `src/` e `docs/`. Le copie generate vengono sostituite dalla build.
 
+Nella sezione WordPress delle demo, il [Component Playground](DEVELOPMENT.md#component-playground) permette di modificare Text, Full screen ed Editorial, ripristinare i dati iniziali e copiare il JSON. Senza JavaScript restano disponibili anteprime ed esempi statici.
+
 - [AGENTS.md](AGENTS.md) raccoglie le convenzioni obbligatorie per i componenti.
 - [DEVELOPMENT.md](DEVELOPMENT.md) descrive comandi, verifiche e distribuzione.
 - [THEME-STATUS.md](THEME-STATUS.md) documenta i tipi disponibili e il flusso dei dati.

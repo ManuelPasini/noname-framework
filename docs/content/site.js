@@ -45,24 +45,73 @@ const frontendFeatures = [
   }
 ];
 
+const widthControl = {
+  path: 'width', label: 'Width', type: 'select', options: ['content-width-full', 'content-width-8']
+};
+const titleControl = { path: 'title', label: 'Title', type: 'text' };
+const textControls = [
+  titleControl,
+  { path: 'subtitle', label: 'Subtitle', type: 'text' },
+  { path: 'rich_text', label: 'Body (plain text)', type: 'textarea' },
+  widthControl,
+  { path: 'alignment', label: 'Alignment', type: 'select', options: ['left', 'center', 'right'] },
+  { path: 'embedded', label: 'Embedded', type: 'checkbox' }
+];
+
 const wordpressComponents = [
   {
     id: "text", title: "Text", template: "../components/text/text-docs.twig",
     description: "Title, subtitle, and rich text with configurable width and alignment.",
     utilities: ["component.title", "component.subtitle", "component.rich_text", "component.width", "component.alignment"],
-    code: "{% include 'text/text.twig' with { component: {\n  title: 'A text block',\n  subtitle: 'Title, subtitle, and body',\n  rich_text: '<p>Rich text supports <strong>emphasis</strong> and links.</p>',\n  width: 'content-width-8',\n  alignment: 'left'\n} } only %}"
+    playground: {
+      defaults: {
+        title: 'A text block', subtitle: 'Title, subtitle, and body',
+        rich_text: '<p>Rich text supports <strong>emphasis</strong> and <a href="#wordpress">links</a>.</p>',
+        width: 'content-width-8', alignment: 'left', embedded: false
+      },
+      controls: textControls
+    }
   },
   {
     id: "full-screen", title: "Full screen", template: "../components/full-screen/full-screen-docs.twig",
     description: "Full-screen section with a background image and a Text overlay.",
     utilities: ["component.background_image.src", "component.text", ".full-screen", ".h-screen"],
-    code: "<section class=\"full-screen w-full relative h-screen flex justify-center align-center overflow-hidden\">\n  {% include 'full-screen/full-screen.twig' with { component: {\n    background_image: { src: '/images/yosemite.jpg' },\n    text: { title: 'A full-screen section', alignment: 'center', embedded: true }\n  } } only %}\n</section>"
+    playground: {
+      defaults: {
+        background_image: { src: galleryImages[0].src },
+        text: {
+          title: 'A full-screen section', subtitle: 'Text over a background image',
+          rich_text: '', width: 'content-width-full', alignment: 'center', embedded: true
+        }
+      },
+      controls: textControls.map(control => ({ ...control, path: 'text.' + control.path }))
+    }
   },
   {
     id: "editorial", title: "Editorial", template: "../components/editorial/editorial-docs.twig",
     description: "Image and text sit side by side from 768px and stack below it. The order is configurable.",
     utilities: ["component.layout", "component.ratio", "component.width", ".media", ".object-cover"],
-    code: "{% include '../../src/components/editorial/editorial.twig' with { component: {\n  layout: 'image-text',\n  title: 'Image and text',\n  text: 'Body text',\n  ratio: 'ratio-4-3',\n  image: { src: '/images/yosemite.jpg', alt: 'Yosemite Valley from Tunnel View' }\n} } only %}"
+    playground: {
+      defaults: {
+        layout: 'image-text', title: 'Image and text', text: 'Pair a project description with an image.',
+        ratio: 'ratio-4-3', width: 'content-width-full', image: galleryImages[0]
+      },
+      variants: [{
+        layout: 'text-image', title: 'Text and image',
+        text: 'This variant places text first on both desktop and mobile.',
+        ratio: 'ratio-16-9', width: 'content-width-full', image: galleryImages[1]
+      }],
+      controls: [
+        titleControl,
+        { path: 'text', label: 'Body', type: 'textarea' },
+        { path: 'layout', label: 'Order', type: 'select', options: ['image-text', 'text-image'] },
+        { path: 'ratio', label: 'Image ratio', type: 'select', options: [
+          'ratio-1-1', 'ratio-4-3', 'ratio-3-2', 'ratio-16-9',
+          'ratio-21-9', 'ratio-4-5', 'ratio-3-4', 'ratio-9-16'
+        ] },
+        widthControl
+      ]
+    }
   },
   {
     id: "listing-post", title: "Listing Post", template: "../components/listing-post/listing-post-docs.twig",

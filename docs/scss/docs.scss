@@ -161,9 +161,63 @@ html.scroll-down .header-preview > .site-header-wrapper {
   .editorial__layout {
     row-gap: var(--space-md);
   }
+}
 
-  .editorial__layout + .editorial__layout {
-    margin-top: var(--space-lg);
+.playground + .playground {
+  margin-top: var(--space-xl);
+}
+
+.playground {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.playground__panel {
+  border: 1px solid var(--docs-line);
+  background: var(--docs-surface);
+
+  :is(input, select, textarea, button) {
+    font: inherit;
+    color: var(--docs-ink);
+    background: var(--docs-surface);
+    border: 1px solid var(--docs-muted);
+    padding: var(--space-xs) var(--space-sm);
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  :is(button, summary, select, input[type='checkbox']) {
+    cursor: pointer;
+  }
+
+  :is(button:hover, summary:hover) {
+    color: var(--docs-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--docs-accent);
+    outline-offset: 2px;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  pre {
+    white-space: pre-wrap;
+  }
+}
+
+.playground__field {
+  display: grid;
+  align-content: start;
+  gap: var(--space-xs);
+  min-width: 0;
+  color: var(--docs-muted);
+
+  input[type='checkbox'] {
+    justify-self: start;
+    accent-color: var(--docs-accent);
   }
 }
 

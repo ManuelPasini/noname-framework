@@ -49,7 +49,14 @@
                   <h4 class="text-sm mb-sm">Example</h4>
                   <pre class="feature-code text-xs mt-0 mx-0 mb-md p-md"><code>{{ feature.code|escape }}</code></pre>
                   <div class="feature__example">
-                    {% include feature.template %}
+                    {% if feature.playground %}
+                      {% include "../components/playground.twig" with { feature: feature, component: feature.playground.defaults, index: 0 } only %}
+                      {% for variant in feature.playground.variants %}
+                        {% include "../components/playground.twig" with { feature: feature, component: variant, index: loop.index } only %}
+                      {% endfor %}
+                    {% else %}
+                      {% include feature.template %}
+                    {% endif %}
                   </div>
                 </div>
               </section>

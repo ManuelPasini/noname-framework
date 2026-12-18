@@ -17,7 +17,8 @@ function twigWatcher() {
             ])
 
             const onTemplateEvent = (event, file) => {
-                if (!['add', 'change', 'unlink'].includes(event) || !file.endsWith('.twig')) {
+                const content = resolve(__dirname, 'docs/content/site.js')
+                if (!['add', 'change', 'unlink'].includes(event) || (!file.endsWith('.twig') && resolve(file) !== content)) {
                     return
                 }
 

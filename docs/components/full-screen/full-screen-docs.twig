@@ -1,11 +1,3 @@
 <div class="full-screen w-full relative h-screen flex justify-center align-center overflow-hidden">
-  {% include 'full-screen/full-screen.twig' with { component: {
-    background_image: { src: '/images/yosemite.jpg' },
-    text: {
-      title: 'A full-screen section',
-      subtitle: 'Text over a background image',
-      alignment: 'center',
-      embedded: true
-    }
-  } } only %}
+  {% include 'full-screen/full-screen.twig' with { component: component } only %}
 </div>

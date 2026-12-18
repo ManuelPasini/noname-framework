@@ -29,15 +29,41 @@ Segui le [convenzioni del repository](AGENTS.md). Per installare le dipendenze e
 - Header applica la posizione fissa e la visibilità allo scorrimento alla radice `.site-header-wrapper`. Solo l'anteprima dentro `.header-preview` rimane statica.
 - Footer riceve il nome come testo semplice. Includilo con `{% include 'footer/footer.twig' with { footer: { name: site.name } } only %}`. La demo passa `page.name` allo stesso parametro.
 
+## Component Playground
+
+Text, Full screen e le due varianti di Editorial hanno pannelli indipendenti. Modifica i campi sotto l'anteprima, apri **Component data (JSON)** per vedere i dati passati al componente e usa **Copy JSON** per copiarli. Se il browser nega l'accesso agli appunti, seleziona il JSON manualmente. **Reset** ripristina i dati della singola istanza. Le modifiche restano in memoria fino al ricaricamento.
+
+### Aggiungere una demo interattiva
+
+1. In `docs/content/site.js` aggiungi alla feature una proprietà `playground` al posto di `code`. Definisci `defaults` con i dati completi di `component`. Usa `variants` per ulteriori oggetti completi con lo stesso schema. Mantieni i media in `defaults` e nelle varianti senza esporre controlli per modificarli.
+2. Descrivi i controlli in `controls`. Ogni voce ha `path`, `label` e `type`. I percorsi si riferiscono a proprietà già presenti. Un esempio per un campo annidato è `{ path: 'text.alignment', label: 'Alignment', type: 'select', options: ['left', 'center', 'right'] }`.
+3. In `docs/components/<id>/<id>-docs.twig` lascia il wrapper necessario e includi il componente con `with { component: component } only`. Il renderer statico legge lo stesso file per generare il codice dimostrativo. `docs/components/playground.twig` produce l'anteprima e il pannello inizialmente nascosto.
+4. Se la demo richiede un comportamento interattivo, usa il callback opzionale `init(preview)` dentro `playground`. Deve restituire una funzione che rimuova listener, timer e istanze prima della sostituzione del DOM. Il pannello mantiene i propri listener e il focus durante gli aggiornamenti.
+
+| Tipo | Valore e vincoli |
+| --- | --- |
+| `text`, `textarea` | Stringhe. Le modifiche a `rich_text` vengono convertite in paragrafi e a capo dopo l'escape. Solo i valori iniziali controllati possono contenere HTML già pronto. |
+| `select` | Stringa compresa nell'elenco `options`. |
+| `checkbox` | Booleano. |
+| `number` | Numero finito con eventuali `min`, `max` e `step`. Durante un input non valido resta attivo l'ultimo valore valido. |
+
+I percorsi indicizzati come `items.0.title` permettono di indirizzare elementi di array esistenti. L'interfaccia di aggiunta, rimozione e riordino di elementi ripetibili è riservata a sviluppi futuri.
+
+### Rendering e percorsi
+
+`scripts/render-pages.js` produce HTML funzionante anche senza JavaScript. Nel browser `docs/main.js` carica Twig.js e importa i sorgenti Twig come testo tramite `import.meta.glob`. `docs/js/playground.js` li registra prima del rendering in un ambiente Twig isolato con `allowInlineIncludes`. Gli include annidati come `image/image.twig` e `text/text.twig` non richiedono richieste HTTP ai file Twig. Il runtime applica `import.meta.env.BASE_URL` agli attributi `src` e `poster` locali delle anteprime dinamiche.
+
 ## Verifiche
 
 ```sh
 npm run build
 node --test scripts/video.test.js
 node --test scripts/components.test.js
+node --test scripts/playground.test.js
+npm run build:vercel
 ```
 
-Le suite Node coprono il video, inclusi fallback dei controlli e sorgenti responsive, e il rendering Twig di Gallery, Header e Footer. Non esiste uno script `npm test`. Per controllare la sintassi dei sorgenti PHP versionati da PowerShell esegui
+Le suite Node coprono Video, Gallery, Header, Footer e il playground. Per il playground confronta anche le demo in Vite e nella build statica servendo `dist/vercel/` come root e aprendo `/UncalledFor/`. Prova con e senza JavaScript, verifica i media dopo una modifica, il Reset di una sola variante e la copia del JSON. Non esiste uno script `npm test`. Per controllare la sintassi dei sorgenti PHP versionati da PowerShell esegui
 
 ```powershell
 git ls-files 'theme/*.php' | ForEach-Object { php -l $_ }

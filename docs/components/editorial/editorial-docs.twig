@@ -1,14 +1,1 @@
-{% include '../../../src/components/editorial/editorial.twig' with { component: {
-    layout: 'image-text',
-    title: 'Image and text',
-    text: 'Pair a project description with an image.',
-    ratio: 'ratio-4-3',
-    image: { src: '/images/yosemite.jpg', alt: 'Yosemite Valley from Tunnel View' }
-  } } only %}
-  {% include '../../../src/components/editorial/editorial.twig' with { component: {
-    layout: 'text-image',
-    title: 'Text and image',
-    text: 'This variant places text first on both desktop and mobile.',
-    ratio: 'ratio-16-9',
-    image: { src: '/images/hoh-rainforest.jpg', alt: 'Moss-covered branches in the Hoh Rain Forest' }
-  } } only %}
+{% include 'editorial/editorial.twig' with { component: component } only %}

@@ -1,0 +1,37 @@
+<div class="playground" data-playground="{{ feature.id|escape('html_attr') }}" data-index="{{ index }}">
+  <div data-preview>
+    {% include feature.template with { component: component } only %}
+  </div>
+  <div class="playground__panel text-sm p-md mt-md" data-panel hidden role="group"
+    aria-label="{{ feature.title|escape('html_attr') }} controls {{ index + 1 }}">
+    <div class="flex flex-wrap align-center justify-between gap-sm mb-md">
+      <h5 class="text-sm m-0">Controls</h5>
+      <button type="button" data-reset>Reset</button>
+    </div>
+    <div class="grid grid-cols-1 grid-cols-md-2 gap-md">
+      {% for control in feature.playground.controls %}
+        <label class="playground__field">
+          <span>{{ control.label|escape }}</span>
+          {% if control.type == 'select' %}
+            <select data-path="{{ control.path|escape('html_attr') }}">
+              {% for option in control.options %}<option value="{{ option|escape('html_attr') }}">{{ option|escape }}</option>{% endfor %}
+            </select>
+          {% elseif control.type == 'textarea' %}
+            <textarea rows="3" data-path="{{ control.path|escape('html_attr') }}"></textarea>
+          {% else %}
+            <input type="{{ control.type|escape('html_attr') }}" data-path="{{ control.path|escape('html_attr') }}"
+              {% if control.type == 'number' %}
+                step="{{ control.step|default('any') }}" min="{{ control.min }}" max="{{ control.max }}"
+              {% endif %}>
+          {% endif %}
+        </label>
+      {% endfor %}
+    </div>
+    <details class="mt-md">
+      <summary>Component data (JSON)</summary>
+      <pre class="text-xs my-md" data-json></pre>
+      <button type="button" data-copy>Copy JSON</button>
+      <span role="status" data-status></span>
+    </details>
+  </div>
+</div>
