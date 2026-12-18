@@ -29,12 +29,11 @@ await Promise.all(discoverPages().map(async ({ template, output: outputName }) =
   await mkdir(dirname(output), { recursive: true });
   await writeFile(output, pageTemplate.render({
     page,
-    galleryImages,
     schemaJson,
     gallery: {
       id: "documentation-gallery",
-      label: "Esempio gallery",
-      slidesDesktop: 4,
+      label: "Landscape photographs",
+      slidesDesktop: 2,
       images: galleryImages
     }
   }), "utf8");

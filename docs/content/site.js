@@ -32,6 +32,12 @@ const frontendFeatures = [
     code: "{% include '../../src/components/image/image.twig' with { image: {\n  src: '/images/yosemite.jpg',\n  alt: 'Yosemite Valley from Tunnel View',\n  class: 'ratio-4-5 ratio-md-16-9'\n} } only %}"
   },
   {
+    id: "gallery", title: "Gallery", template: "../components/gallery/gallery-docs.twig",
+    description: "A Swiper gallery with independent navigation and a configurable number of slides on desktop.",
+    utilities: ["gallery.id", "gallery.label", "gallery.images [{ src, alt }]", "gallery.slidesDesktop"],
+    code: "{% include 'gallery/gallery.twig' with { gallery: {\n  id: 'landscapes', label: 'Landscape photographs',\n  images: images, slidesDesktop: 2\n} } only %}"
+  },
+  {
     id: "video", title: "Video", template: "../components/video/video-docs.twig",
     description: "Native video with a poster, a play button, and optional mobile sources.",
     utilities: ["video.sources", "video.poster", "video.mobile", "video.tracks", ".ratio-*"],

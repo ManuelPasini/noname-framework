@@ -14,9 +14,8 @@
   color: var(--docs-ink);
 }
 
-.docs-hero,
-.header-preview > header,
-html.scroll-down :is(.docs-hero, .header-preview > header) {
+.header-preview > .site-header-wrapper,
+html.scroll-down .header-preview > .site-header-wrapper {
   position: static;
   opacity: 1;
   visibility: visible;
@@ -25,10 +24,6 @@ html.scroll-down :is(.docs-hero, .header-preview > header) {
 }
 
 .docs-hero {
-  &::after {
-    content: none;
-  }
-
   h1 {
     color: #000;
     overflow-wrap: anywhere;
@@ -92,7 +87,7 @@ html.scroll-down :is(.docs-hero, .header-preview > header) {
   background: #fff;
   color: #201e1e;
 
-  > header {
+  > .site-header-wrapper {
     padding-block: var(--space-md);
 
     &::after {

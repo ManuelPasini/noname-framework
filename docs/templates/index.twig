@@ -60,7 +60,7 @@
     </main>
 
     <div class="container my-0">
-      {% include "../../src/components/footer/footer.twig" %}
+      {% include 'footer/footer.twig' with { footer: { name: page.name } } only %}
     </div>
     <script type="module" src="/main.js"></script>
   </body>

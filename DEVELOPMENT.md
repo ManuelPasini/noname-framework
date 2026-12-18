@@ -23,14 +23,21 @@ Segui le [convenzioni del repository](AGENTS.md). Per installare le dipendenze e
 4. Se il blocco deve essere selezionabile nell'editor, aggiungi la definizione e la voce nel [registro del tema](theme/inc/components.php). Confronta il risultato di `normalize` con i dati della demo. Vedi [flusso e opzioni](THEME-STATUS.md).
 5. Con la junction attiva, PHP e `theme/views/` sono letti direttamente da WordPress. Per Twig condivisi e asset avvia `npm run watch:theme` e aggiorna la pagina servita da Apache.
 
+## Componenti condivisi
+
+- Gallery riceve `gallery` con `id` univoco, `label`, `images` e `slidesDesktop`. Per localizzare i pulsanti passa `previousLabel` e `nextLabel`. La demo usa tre foto e mostra due slide su desktop per consentire lo scorrimento. Introduzione, esempio di codice e animazione della demo vivono in `docs/`.
+- Header applica la posizione fissa e la visibilità allo scorrimento alla radice `.site-header-wrapper`. Solo l'anteprima dentro `.header-preview` rimane statica.
+- Footer riceve il nome come testo semplice. Includilo con `{% include 'footer/footer.twig' with { footer: { name: site.name } } only %}`. La demo passa `page.name` allo stesso parametro.
+
 ## Verifiche
 
 ```sh
 npm run build
 node --test scripts/video.test.js
+node --test scripts/components.test.js
 ```
 
-La suite Node copre il video, inclusi fallback dei controlli, sorgenti responsive e rendering Twig. Non esiste uno script `npm test`. Per controllare la sintassi dei sorgenti PHP versionati da PowerShell esegui
+Le suite Node coprono il video, inclusi fallback dei controlli e sorgenti responsive, e il rendering Twig di Gallery, Header e Footer. Non esiste uno script `npm test`. Per controllare la sintassi dei sorgenti PHP versionati da PowerShell esegui
 
 ```powershell
 git ls-files 'theme/*.php' | ForEach-Object { php -l $_ }

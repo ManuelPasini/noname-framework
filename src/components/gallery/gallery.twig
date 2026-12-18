@@ -1,28 +1,17 @@
-<section class="documentation-section gallery" aria-labelledby="{{ gallery.id }}-title" data-gsap="reveal">
-  <div class="documentation-section__intro">
-    <p class="text-xs">Componente</p>
-    <h2 id="{{ gallery.id }}-title">Gallery</h2>
-    <p>
-      Gallery riutilizzabile basata su Swiper. Riceve un identificatore, immagini
-      e opzioni di visualizzazione.
-    </p>
-    <p class="text-xs">
-      <code>images: [{ src, alt }]</code> ·
-      <code>slidesDesktop: {{ gallery.slidesDesktop }}</code>
-    </p>
-  </div>
-
+{# gallery: { id, label, slidesDesktop, images: [{ src, alt }] } #}
+<div class="gallery">
   <div
     class="gallery__viewport swiper"
-    id="{{ gallery.id }}"
+    {% if gallery.id %}id="{{ gallery.id|escape('html_attr') }}"{% endif %}
+    role="group"
     data-gallery
-    data-slides-desktop="{{ gallery.slidesDesktop }}"
-    aria-label="{{ gallery.label }}"
+    data-slides-desktop="{{ gallery.slidesDesktop|escape('html_attr') }}"
+    aria-label="{{ gallery.label|escape('html_attr') }}"
   >
     <div class="swiper-wrapper">
       {% for image in gallery.images %}
         <div class="swiper-slide">
-          <img src="{{ image.src }}" alt="{{ image.alt }}" loading="lazy"/>
+          <img src="{{ image.src|escape('html_attr') }}" alt="{{ image.alt|escape('html_attr') }}" loading="lazy"/>
         </div>
       {% endfor %}
     </div>
@@ -30,12 +19,12 @@
     <button
       class="swiper-button-prev"
       type="button"
-      aria-label="Immagine precedente"
+      aria-label="{{ gallery.previousLabel|default('Immagine precedente')|escape('html_attr') }}"
     ></button>
     <button
       class="swiper-button-next"
       type="button"
-      aria-label="Immagine successiva"
+      aria-label="{{ gallery.nextLabel|default('Immagine successiva')|escape('html_attr') }}"
     ></button>
   </div>
-</section>
+</div>

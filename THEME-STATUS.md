@@ -19,10 +19,16 @@ Il tema usa PHP 8.2 o superiore, Timber 2 e Carbon Fields 3.6 o successivo della
 4. Per ogni riga, `page.php` cerca `_type` nel registro, ignora i tipi sconosciuti o privi di normalizzatore invocabile e inserisce il risultato di `normalize($row)` in `data`. In assenza di righe la lista resta vuota.
 5. [page.twig](theme/views/page.twig) genera una sezione per riga. Di default `section_class` coincide con il tipo, `template` vale `<tipo>/<tipo>.twig` e `full_bleed` è falso. Quando è vero viene omesso il contenitore esterno. L'include riceve soltanto `component: component.data`.
 
+## Immagini e rich text
+
+`pixelcut_normalize_image()` in `theme/functions.php` restituisce `src` e `alt` a partire dall'ID dell'allegato e dalla dimensione richiesta. Editorial e Listing post usano `large`, il logo usa `full`. Senza ID entrambi i valori sono stringhe vuote. Lo sfondo decorativo di Full screen mantiene il solo `src` in dimensione `full`.
+
+Text applica `wp_kses_post` dopo l'eventuale formattazione con `wpautop`. Anche Full screen usa questo normalizzatore. Il filtro Twig `raw` conserva l'HTML consentito da WordPress. Chi include direttamente Text deve fornire HTML già sanitizzato. Le demo usano stringhe HTML statiche controllate.
+
 ## Layout, risorse e limiti
 
 - [base.twig](theme/views/base.twig) gestisce gli hook WordPress, Header e il contenuto principale. Il contesto Timber fornisce `primary_menu` dalla posizione `primary` e `brand_image` dall'opzione globale `pixelcut_brand_image` in **Impostazioni sito → Logo header**. In assenza del logo l'header mostra il nome del sito.
 - `theme/index.php` e `theme/views/index.twig` sono il fallback per l'elenco dei contenuti. Il componente Footer appare nella documentazione standalone. Il layout WordPress richiama `wp_footer` senza includere quel componente.
 - Image è un parziale riutilizzabile. Gallery e Video hanno template e moduli frontend, ma non figurano nel registro delle pagine. La presenza di un Twig nella build o nella documentazione non rende il componente selezionabile.
 - [vite.theme.config.js](vite.theme.config.js) compila `src/js/main.js`, copia i Twig in `theme/components/` e gli asset statici in `theme/assets/static/`. Il tema cerca la voce `src/js/main.js` in `theme/assets/manifest.json` per caricare CSS e modulo JavaScript. Se manca il manifest o la voce, verifica la [build del tema](DEVELOPMENT.md).
-- I test automatici presenti riguardano il video. La registrazione in amministrazione, il salvataggio dei dati e il rendering Timber richiedono una verifica in WordPress.
+- I [test Node](DEVELOPMENT.md#verifiche) coprono Video, Gallery, Header e Footer. La registrazione in amministrazione, il salvataggio dei dati e il rendering Timber richiedono una verifica in WordPress.

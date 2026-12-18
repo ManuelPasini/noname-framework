@@ -6,5 +6,6 @@
 <{{ element }} class="text-component{% if embedded %} container{% endif %} {{ width|escape('html_attr') }} text-align-{{ alignment }} my-3xl">
   {% if component.title %}<h2 class="text-component__title text-3xl weight-700 mb-xs">{{ component.title|escape }}</h2>{% endif %}
   {% if component.subtitle %}<h3 class="text-component__subtitle text-lg mb-xl">{{ component.subtitle|escape }}</h3>{% endif %}
+  {# rich_text must be sanitized before rendering (wp_kses_post in WordPress). #}
   {% if component.rich_text %}<div class="text-component__rich-text text-xs">{{ component.rich_text|raw }}</div>{% endif %}
 </{{ element }}>

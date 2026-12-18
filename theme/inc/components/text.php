@@ -35,7 +35,7 @@ return [
                 : 'left',
             'title' => (string) ($data['title'] ?? ''),
             'subtitle' => (string) ($data['subtitle'] ?? ''),
-            'rich_text' => $rich_text,
+            'rich_text' => wp_kses_post($rich_text),
         ];
     },
 ];

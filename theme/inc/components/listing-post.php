@@ -30,10 +30,7 @@ return [
                 'excerpt' => wp_trim_words(wp_strip_all_tags(get_the_excerpt($post)), 24),
                 'date' => get_the_date('', $post),
                 'datetime' => get_the_date('c', $post),
-                'image' => [
-                    'src' => $image_id ? (wp_get_attachment_image_url($image_id, 'large') ?: '') : '',
-                    'alt' => $image_id ? (string) get_post_meta($image_id, '_wp_attachment_image_alt', true) : '',
-                ],
+                'image' => pixelcut_normalize_image($image_id, 'large'),
             ];
         }
 

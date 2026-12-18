@@ -45,10 +45,7 @@ return [
             'width' => in_array($data['width'] ?? '', ['content-width-full', 'content-width-8'], true)
                 ? $data['width']
                 : 'content-width-full',
-            'image' => [
-                'src' => $image_id ? (wp_get_attachment_image_url($image_id, 'large') ?: '') : '',
-                'alt' => $image_id ? (string) get_post_meta($image_id, '_wp_attachment_image_alt', true) : '',
-            ],
+            'image' => pixelcut_normalize_image($image_id, 'large'),
         ];
     },
 ];

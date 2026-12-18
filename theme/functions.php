@@ -50,16 +50,20 @@ add_action('carbon_fields_register_fields', function () {
         ->add_fields([$components_field]);
 });
 
+function pixelcut_normalize_image(int $id, string $size): array {
+    return [
+        'src' => $id ? (wp_get_attachment_image_url($id, $size) ?: '') : '',
+        'alt' => $id ? (string) get_post_meta($id, '_wp_attachment_image_alt', true) : '',
+    ];
+}
+
 add_filter('timber/context', function (array $context): array {
     $context['primary_menu'] = Timber\Timber::get_menu('primary');
 
     $brand_image_id = function_exists('carbon_get_theme_option')
         ? (int) carbon_get_theme_option('pixelcut_brand_image')
         : 0;
-    $context['brand_image'] = [
-        'src' => $brand_image_id ? (wp_get_attachment_image_url($brand_image_id, 'full') ?: '') : '',
-        'alt' => $brand_image_id ? (string) get_post_meta($brand_image_id, '_wp_attachment_image_alt', true) : '',
-    ];
+    $context['brand_image'] = pixelcut_normalize_image($brand_image_id, 'full');
 
     return $context;
 });
