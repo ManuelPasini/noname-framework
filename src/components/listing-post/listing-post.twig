@@ -12,8 +12,8 @@
           }) } only %}
           <time class="listing-post__date text-xs" datetime="{{ post.datetime|escape('html_attr') }}">{{ post.date|escape }}</time>
           <h3 class="listing-post__title text-lg weight-700 mt-sm">{{ post.title|default('Senza titolo')|escape }}</h3>
+          {% if post.excerpt %}<p class="text-sm mt-sm">{{ post.excerpt|escape }}</p>{% endif %}
         </a>
-        {% if post.excerpt %}<p class="text-sm mt-sm">{{ post.excerpt|escape }}</p>{% endif %}
       </article>
     {% else %}
       <p class="text-sm">Nessun articolo pubblicato.</p>
