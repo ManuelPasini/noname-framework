@@ -4,83 +4,42 @@
 
 A front-end framework and a modular component system for WordPress.
 
-Il progetto contiene il framework frontend, la sua documentazione e il tema WordPress. WordPress resta installato separatamente in `C:\xampp\htdocs\pixelcut-wp`.
+La documentazione standalone e il tema WordPress condividono i componenti Twig, gli stili SCSS e il JavaScript di `src/`. Puoi sviluppare le demo senza installare WordPress.
 
-## Dove lavorare
+## Avvio rapido
 
-```text
-src/
-  components/        componenti Twig e SCSS per personalizzazioni
-  scss/              utility, token e stili condivisi del framework
-  js/                JavaScript condiviso e moduli
-  assets/            font, icone e immagini statiche del tema
-docs/
-  templates/         pagine dimostrative Twig
-  components/        sezioni della documentazione, esempi e stili dedicati
-  content/           dati delle demo
-  public/            immagini e video delle demo
-  scss/              stili della documentazione
-  main.js            ingresso della documentazione
-theme/
-  style.css          intestazione che identifica il tema WordPress
-  functions.php      Timber, supporti WordPress e caricamento asset
-  page.php           lettura componenti Carbon Fields e dati per Twig
-  index.php          template di fallback WordPress
-  views/             layout e template di pagina Timber
-  composer.json      dipendenza Timber
-  components/        GENERATO da src/components
-  assets/            GENERATO dalla build del frontend
-  vendor/            GENERATO da Composer
-scripts/             rendering, collegamento del tema
-dist/docs/           GENERATO: documentazione pronta da pubblicare
-```
-
-`src/components/editorial/editorial.twig` e l'unico sorgente di Editorial. Layout, font, spazi e immagini usano le utility del framework; il suo SCSS resta per personalizzazioni. La build copia i Twig in `theme/components`: non modificare le copie generate.
-
-Le immagini dimostrative sono in `docs/public`. Le immagini inserite in WordPress tramite Carbon Fields appartengono alla Libreria media e vengono salvate in `C:\xampp\htdocs\pixelcut-wp\wp-content\uploads`.
-
-## Comandi frontend
+Dalla root, con Node.js compatibile con Vite 7 e npm, esegui
 
 ```sh
-npm install
-npm run dev           # documentazione con Vite
-npm run build:docs    # genera dist/docs
-npm run build:theme   # genera theme/assets e theme/components
-npm run watch:theme   # ricompila asset e componenti durante il lavoro sul tema
-npm run build        # entrambe le build
+npm ci
+npm run dev
 ```
 
-`npm run dev` serve la documentazione. Il sito WordPress usa Apache: `http://localhost/pixelcut-wp/`. Durante il lavoro su WordPress tieni avviato `npm run watch:theme` e aggiorna la pagina del browser dopo le modifiche. Le modifiche a PHP e `theme/views` sono immediatamente disponibili grazie al collegamento di directory.
+Apri l'indirizzo indicato da Vite. `npm run build` genera prima la documentazione in `dist/docs/` e poi gli asset e i template del tema in `theme/assets/` e `theme/components/`. Modifica i sorgenti in `src/` e `docs/`. Le copie generate vengono sostituite dalla build.
 
-## Collegamento con XAMPP
+- [AGENTS.md](AGENTS.md) raccoglie le convenzioni obbligatorie per i componenti.
+- [DEVELOPMENT.md](DEVELOPMENT.md) descrive comandi, verifiche e distribuzione.
+- [THEME-STATUS.md](THEME-STATUS.md) documenta i tipi disponibili e il flusso dei dati.
+
+## WordPress locale con XAMPP
+
+1. Avvia Apache e MySQL, crea un database dedicato e completa l'installazione separata di WordPress. Il percorso predefinito dello script è `C:\xampp\htdocs\pixelcut-wp`.
+2. Con PHP 8.2 o superiore e Composer esegui `composer install --working-dir=theme`. Il lockfile è già versionato. Composer installa Timber e Carbon Fields nel tema.
+3. Esegui `npm run build:theme` e collega la cartella del tema da PowerShell.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/link-theme.ps1
 ```
 
-Lo script crea la junction:
+La junction collega `wp-content\themes\pixelcut` alla cartella `theme` del repository. Per un'altra installazione passa `-WordPressPath` con il percorso della root WordPress. Lo script preserva le destinazioni esistenti. Se sposti il repository, ricrea il collegamento.
 
-```text
-C:\xampp\htdocs\pixelcut-wp\wp-content\themes\pixelcut
-  -> <cartella-del-repository>\theme
-```
-
-Non copia il tema e non sovrascrive una destinazione esistente. Se sposti il progetto, il collegamento andra ricreato. La junction serve solo in locale; sull'hosting si trasferisce il contenuto completo di `theme`, dopo build e installazione delle dipendenze PHP.
-
-## Preparazione WordPress, Timber e Carbon Fields
-
-La struttura del tema non configura il database e non installa WordPress o plugin automaticamente.
-
-1. Avvia Apache e MySQL nel pannello XAMPP, crea un database dedicato e completa l'installazione WordPress.
-2. Installa Composer, quindi esegui `composer install --working-dir=theme`. Al primo avvio verra creato `theme/composer.lock`: va conservato in Git. Timber e una dipendenza Composer del tema, non un plugin WordPress.
-3. Esegui `npm run build:theme`, collega il tema e attiva UncalledFor. da Aspetto > Temi.
-4. Modifica una pagina: nel pannello Componenti pagina puoi aggiungere e riordinare Text ed Editorial. Per renderla la homepage, selezionala in Impostazioni > Lettura.
-
-Il flusso è: campo Complex di Carbon Fields della pagina -> `theme/page.php` -> `theme/views/page.twig` -> componenti Twig. La homepage passa da `theme/front-page.php` e usa gli stessi componenti.
+Attiva UncalledFor. in **Aspetto → Temi**. Apri una pagina e aggiungi o riordina Editorial, Text, Full screen e Listing post in **Componenti pagina**. Per usarla come homepage statica selezionala in **Impostazioni → Lettura**. Con la configurazione predefinita visita `http://localhost/pixelcut-wp/` e usa `npm run watch:theme` durante lo sviluppo.
 
 ## Git e backup
 
-Versionare `src`, `docs`, i file sorgente del tema, script, configurazioni e lockfile. `node_modules`, `vendor`, build e strumenti temporanei sono esclusi da Git. La cartella WordPress e il database sono fuori dal repository: contenuti, caricamenti e configurazione richiedono un backup separato.
+Versiona sorgenti, configurazioni, script e lockfile. Escludi dipendenze installate, build e strumenti temporanei. Salva separatamente database, configurazione WordPress e caricamenti in `wp-content/uploads/`. I media dimostrativi sono in `docs/public/`.
+
+## Crediti
 
 Il video dimostrativo Flower proviene dagli [esempi MDN](https://interactive-examples.mdn.mozilla.net/pages/tabbed/video.html).
 
