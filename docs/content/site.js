@@ -46,16 +46,16 @@ const frontendFeatures = [
 ];
 
 const widthControl = {
-  path: 'width', label: 'Width', type: 'select', options: ['content-width-full', 'content-width-8']
+  path: 'width', label: 'Width', type: 'select', options: ['content-width-full', 'content-width-8'],
+  optionLabels: { 'content-width-full': 'Full', 'content-width-8': '8 columns' }
 };
 const titleControl = { path: 'title', label: 'Title', type: 'text' };
 const textControls = [
   titleControl,
   { path: 'subtitle', label: 'Subtitle', type: 'text' },
-  { path: 'rich_text', label: 'Body (plain text)', type: 'textarea' },
+  { path: 'rich_text', label: 'Body', type: 'rich_text' },
   widthControl,
-  { path: 'alignment', label: 'Alignment', type: 'select', options: ['left', 'center', 'right'] },
-  { path: 'embedded', label: 'Embedded', type: 'checkbox' }
+  { path: 'alignment', label: 'Alignment', type: 'select', options: ['left', 'center', 'right'] }
 ];
 
 const wordpressComponents = [
@@ -81,7 +81,8 @@ const wordpressComponents = [
         background_image: { src: galleryImages[0].src },
         text: {
           title: 'A full-screen section', subtitle: 'Text over a background image',
-          rich_text: '', width: 'content-width-full', alignment: 'center', embedded: true
+          rich_text: '<p>Layer <strong>formatted text</strong> over a photograph with the <a href="#text">Text component</a>.</p>',
+          width: 'content-width-full', alignment: 'center', embedded: true
         }
       },
       controls: textControls.map(control => ({ ...control, path: 'text.' + control.path }))
@@ -90,20 +91,16 @@ const wordpressComponents = [
   {
     id: "editorial", title: "Editorial", template: "../components/editorial/editorial-docs.twig",
     description: "Image and text sit side by side from 768px and stack below it. The order is configurable.",
-    utilities: ["component.layout", "component.ratio", "component.width", ".media", ".object-cover"],
+    utilities: ["component.title", "component.text", "component.layout", "component.ratio", "component.width", ".media", ".object-cover"],
     playground: {
       defaults: {
-        layout: 'image-text', title: 'Image and text', text: 'Pair a project description with an image.',
+        layout: 'image-text', title: 'Image and text',
+        text: '<p>Pair a <strong>project description</strong> with an image. Explore the <a href="index.html#images">image options</a>.</p>',
         ratio: 'ratio-4-3', width: 'content-width-full', image: galleryImages[0]
       },
-      variants: [{
-        layout: 'text-image', title: 'Text and image',
-        text: 'This variant places text first on both desktop and mobile.',
-        ratio: 'ratio-16-9', width: 'content-width-full', image: galleryImages[1]
-      }],
       controls: [
         titleControl,
-        { path: 'text', label: 'Body', type: 'textarea' },
+        { path: 'text', label: 'Body', type: 'rich_text' },
         { path: 'layout', label: 'Order', type: 'select', options: ['image-text', 'text-image'] },
         { path: 'ratio', label: 'Image ratio', type: 'select', options: [
           'ratio-1-1', 'ratio-4-3', 'ratio-3-2', 'ratio-16-9',

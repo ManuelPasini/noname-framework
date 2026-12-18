@@ -7,7 +7,8 @@
 {% set copy %}
   <div class="editorial__content {{ content_class }} min-w-0">
     {% if component.title %}<h2 class="editorial__title text-2xl weight-700 mb-md">{{ component.title|escape }}</h2>{% endif %}
-    {% if component.text %}<p class="editorial__text text-sm m-0">{{ component.text|escape|nl2br }}</p>{% endif %}
+    {# component.text is sanitized rich text, like Text's rich_text. #}
+    {% if component.text %}<div class="editorial__text text-sm m-0">{{ component.text|raw }}</div>{% endif %}
   </div>
 {% endset %}
 <div class="editorial__layout {{ width|escape('html_attr') }} grid grid-cols-1 grid-cols-md-12 align-center gap-0 my-3xl">

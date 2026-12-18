@@ -3,7 +3,7 @@
 return [
     'fields' => [
         \Carbon_Fields\Field::make('text', 'title', 'Titolo'),
-        \Carbon_Fields\Field::make('textarea', 'text', 'Testo'),
+        \Carbon_Fields\Field::make('rich_text', 'text', 'Testo'),
         \Carbon_Fields\Field::make('image', 'image', 'Immagine')
             ->set_value_type('id'),
         \Carbon_Fields\Field::make('select', 'layout', 'Layout')
@@ -36,7 +36,7 @@ return [
 
         return [
             'title' => (string) ($data['title'] ?? ''),
-            'text' => (string) ($data['text'] ?? ''),
+            'text' => pixelcut_normalize_rich_text((string) ($data['text'] ?? '')),
             'layout' => ($data['layout'] ?? '') === 'text-image' ? 'text-image' : 'image-text',
             'ratio' => in_array($data['ratio'] ?? '', [
                 'ratio-1-1', 'ratio-4-3', 'ratio-3-2', 'ratio-16-9',

@@ -1,3 +1,5 @@
+import { initRichText, readRichText } from './rich-text.js';
+
 // Only paths declared by the demo can be written. Numeric segments also address array items.
 function property(data, path) {
   const keys = path.split('.');
@@ -11,16 +13,13 @@ function property(data, path) {
   return { owner, key };
 }
 
-function paragraphs(value) {
-  const text = value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-  if (!text.trim()) return '';
-  return text.split(/\n{2,}/).map(line => '<p>' + line.replaceAll('\n', '<br>') + '</p>').join('');
-}
-
 export function updateValue(data, control, input) {
   const { owner, key } = property(data, control.path);
   let value = input.value;
   switch (control.type) {
+    case 'rich_text':
+      value = readRichText(input);
+      break;
     case 'checkbox':
       value = input.checked;
       break;
@@ -37,7 +36,7 @@ export function updateValue(data, control, input) {
     default:
       return false;
   }
-  owner[key] = key === 'rich_text' ? paragraphs(value) : value;
+  owner[key] = value;
   return true;
 }
 
@@ -94,18 +93,17 @@ export function mountPlayground(root, feature, render, base) {
     for (const [input, control] of fields) {
       const { owner, key } = property(data, control.path);
       if (control.type === 'checkbox') input.checked = owner[key];
-      else if (key === 'rich_text') {
-        // Only trusted, static defaults are parsed. Edits always go through paragraphs().
-        const template = document.createElement('template');
-        template.innerHTML = owner[key];
-        input.value = [...template.content.childNodes].map(node => node.textContent).join('\n\n');
-      } else input.value = owner[key];
+      else if (control.type === 'rich_text') input.innerHTML = owner[key]; // Trusted demo defaults only.
+      else input.value = owner[key];
     }
     refresh();
   }
 
   reset();
   const options = { signal: events.signal };
+  for (const [input, control] of fields) {
+    if (control.type === 'rich_text') initRichText(input, options);
+  }
   panel.addEventListener('input', event => {
     const control = fields.get(event.target);
     if (control && updateValue(data, control, event.target)) refresh();

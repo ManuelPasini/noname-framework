@@ -44,7 +44,9 @@ Usa ancore locali come `#gallery` nella stessa pagina e link relativi come `inde
 
 ## Component Playground
 
-Text, Full screen e le due varianti di Editorial hanno pannelli indipendenti. Modifica i campi sotto l'anteprima, apri **Component data (JSON)** per vedere i dati passati al componente e usa **Copy JSON** per copiarli. Se il browser nega l'accesso agli appunti, seleziona il JSON manualmente. **Reset** ripristina i dati della singola istanza. Le modifiche restano in memoria fino al ricaricamento.
+Text, Full Screen ed Editorial hanno un pannello ciascuno. In Editorial usa **Order** per invertire testo e immagine. Le textarea occupano una riga intera sotto gli altri campi e sono alte 60 px. Modifica i campi sotto l'anteprima, apri **JSON** per vedere i dati passati al componente e usa **Copy JSON** per copiarli. Se il browser nega l'accesso agli appunti, seleziona il JSON manualmente. **Reset** ripristina i dati della singola istanza. Le modifiche restano in memoria fino al ricaricamento.
+
+Il valore `embedded` aggiunge la classe `container` al blocco Text. È un dettaglio della composizione, visibile nel JSON e fissato come nel tema. Vale `false` per Text autonomo e `true` per il testo dentro Full Screen.
 
 ### Aggiungere una demo interattiva
 
@@ -55,14 +57,17 @@ Text, Full screen e le due varianti di Editorial hanno pannelli indipendenti. Mo
 
 | Tipo | Valore e vincoli |
 | --- | --- |
-| `text`, `textarea` | Stringhe. Le modifiche a `rich_text` vengono convertite in paragrafi e a capo dopo l'escape. Solo i valori iniziali controllati possono contenere HTML già pronto. |
-| `select` | Stringa compresa nell'elenco `options`. |
+| `text`, `textarea` | Testo semplice su una o più righe. |
+| `rich_text` | Editor visuale Body senza barra di formattazione. Gli appunti vengono incollati come testo semplice. |
+| `select` | Stringa compresa nell'elenco `options`. La mappa facoltativa `optionLabels` permette di mostrare nomi brevi senza alterare i valori JSON. |
 | `checkbox` | Booleano. |
 | `number` | Numero finito con eventuali `min`, `max` e `step`. Durante un input non valido resta attivo l'ultimo valore valido. |
 
 I percorsi indicizzati come `items.0.title` permettono di indirizzare elementi di array esistenti. L'interfaccia di aggiunta, rimozione e riordino di elementi ripetibili è riservata a sviluppi futuri.
 
 ### Rendering e percorsi
+
+Per Body usa `rich_text` in Text, `text.rich_text` in Full Screen e `text` in Editorial. Ogni esempio include un grassetto e un link. `docs/js/rich-text.js` ricostruisce l'HTML per Twig e JSON ammettendo paragrafi, a capo, enfasi, grassetto e link relativi, HTTP, HTTPS o mailto. Gli estratti di Listing Post restano testo semplice.
 
 `scripts/render-pages.js` produce HTML funzionante anche senza JavaScript. Se la pagina contiene `[data-playground]`, `docs/main.js` carica `docs/playgrounds.js`, che importa Twig.js e i sorgenti Twig come testo tramite `import.meta.glob`. `docs/js/playground.js` li registra prima del rendering in un ambiente Twig isolato con `allowInlineIncludes`. Gli include annidati come `image/image.twig` e `text/text.twig` non richiedono richieste HTTP ai file Twig. Il runtime applica `import.meta.env.BASE_URL` agli attributi `src` e `poster` locali delle anteprime dinamiche.
 
@@ -77,7 +82,7 @@ node --test scripts/docs-pages.test.js
 npm run build:vercel
 ```
 
-Le suite Node coprono Video, Gallery, Header, Footer, playground e pagine generate. Verifica entrambe le direzioni della navigazione in Vite e con `npm run preview`. Per simulare Vercel servi `dist/vercel/` come root e apri `/UncalledFor/` e `/UncalledFor/components.html`. Prova con e senza JavaScript, verifica i media dopo una modifica, il Reset di una sola variante e la copia del JSON. Non esiste uno script `npm test`. Per controllare la sintassi dei sorgenti PHP versionati da PowerShell esegui
+Le suite Node coprono Video, Gallery, Header, Footer, playground e pagine generate. Verifica entrambe le direzioni della navigazione in Vite e con `npm run preview`. Per simulare Vercel servi `dist/vercel/` come root e apri `/UncalledFor/` e `/UncalledFor/components.html`. Prova con e senza JavaScript, verifica i media dopo una modifica, il Reset di un solo pannello e la copia del JSON. Non esiste uno script `npm test`. Per controllare la sintassi dei sorgenti PHP versionati da PowerShell esegui
 
 ```powershell
 git ls-files 'theme/*.php' | ForEach-Object { php -l $_ }

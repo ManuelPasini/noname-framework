@@ -21,11 +21,6 @@ return [
         \Carbon_Fields\Field::make('rich_text', 'rich_text', 'Testo'),
     ],
     'normalize' => static function (array $data): array {
-        $rich_text = trim((string) ($data['rich_text'] ?? ''));
-        if ($rich_text !== '' && !preg_match('/<p\b[^>]*>/i', $rich_text)) {
-            $rich_text = wpautop($rich_text);
-        }
-
         return [
             'width' => in_array($data['width'] ?? '', ['content-width-full', 'content-width-8'], true)
                 ? $data['width']
@@ -35,7 +30,7 @@ return [
                 : 'left',
             'title' => (string) ($data['title'] ?? ''),
             'subtitle' => (string) ($data['subtitle'] ?? ''),
-            'rich_text' => wp_kses_post($rich_text),
+            'rich_text' => pixelcut_normalize_rich_text((string) ($data['rich_text'] ?? '')),
         ];
     },
 ];

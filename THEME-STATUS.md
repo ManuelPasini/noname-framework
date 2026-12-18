@@ -6,7 +6,7 @@ Il tema usa PHP 8.2 o superiore, Timber 2 e Carbon Fields 3.6 o successivo della
 
 | Tipo | Dati e comportamento |
 | --- | --- |
-| [editorial](theme/inc/components/editorial.php) | Titolo, testo semplice con a capo, immagine con alt, ordine, proporzioni e larghezza. Il layout passa da una colonna a dodici a partire da `md` (768 px). |
+| [editorial](theme/inc/components/editorial.php) | Titolo, rich text nella chiave esistente `text`, immagine con alt, ordine, proporzioni e larghezza. Il layout passa da una colonna a dodici a partire da `md` (768 px). |
 | [text](theme/inc/components/text.php) | Titolo, sottotitolo, rich text, larghezza e allineamento. Applica `wpautop` se mancano i paragrafi. La sezione usa `text-component`. |
 | [full-screen](theme/inc/components/full-screen.php) | Sezione a tutta larghezza con sfondo decorativo. Riusa i campi e il normalizzatore di Text, passando `embedded: true` al blocco interno. |
 | [listing-post](theme/inc/components/listing-post.php) | Titolo e limite di 3, 6, 9 o 12 articoli, con 6 come valore predefinito. Una query seleziona gli articoli pubblicati senza password, dal più recente, con link, data, estratto e immagine. |
@@ -23,7 +23,7 @@ Il tema usa PHP 8.2 o superiore, Timber 2 e Carbon Fields 3.6 o successivo della
 
 `pixelcut_normalize_image()` in `theme/functions.php` restituisce `src` e `alt` a partire dall'ID dell'allegato e dalla dimensione richiesta. Editorial e Listing post usano `large`, il logo usa `full`. Senza ID entrambi i valori sono stringhe vuote. Lo sfondo decorativo di Full screen mantiene il solo `src` in dimensione `full`.
 
-Text applica `wp_kses_post` dopo l'eventuale formattazione con `wpautop`. Anche Full screen usa questo normalizzatore. Il filtro Twig `raw` conserva l'HTML consentito da WordPress. Chi include direttamente Text deve fornire HTML già sanitizzato. Le demo usano stringhe HTML statiche controllate.
+Text, Full screen ed Editorial usano `pixelcut_normalize_rich_text()`, che applica `wp_kses_post` dopo l'eventuale formattazione con `wpautop`. Chi include direttamente i template deve fornire HTML già sanitizzato per i campi visualizzati con `raw`. Gli estratti di Listing post rimangono in testo semplice.
 
 ## Layout, risorse e limiti
 

@@ -1,1 +1,4 @@
-// Riservato alle personalizzazioni: layout, tipografia, spazi e immagini usano le utility nel Twig.
+.editorial__text {
+  > :first-child { margin-top: 0; }
+  > :last-child { margin-bottom: 0; }
+}

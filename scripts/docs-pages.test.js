@@ -45,6 +45,15 @@ test('the manifesto stays on Framework and the workflow and playgrounds stay on 
   assert.match(library, /wordpress-workflow-title/);
   const demos = [...library.matchAll(/data-playground="([^"]+)" data-index="(\d+)"/g)];
   assert.deepEqual(demos.map(match => match.slice(1)), [
-    ['text', '0'], ['full-screen', '0'], ['editorial', '0'], ['editorial', '1']
+    ['text', '0'], ['full-screen', '0'], ['editorial', '0']
   ]);
+});
+
+test('all three Body editors follow the other controls and have bold labels', () => {
+  for (const panel of pages.get('components.html').split('data-panel hidden').slice(1)) {
+    const fields = [...panel.matchAll(/<(input|select|textarea|div)\b[^>]*data-path=/g)];
+    assert.match(fields.at(-1)[0], /contenteditable="true"/);
+    assert.doesNotMatch(panel, /data-format=/);
+    assert.equal(panel.match(/<span class="weight-700">/g).length, fields.length);
+  }
 });

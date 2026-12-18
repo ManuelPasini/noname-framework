@@ -79,23 +79,9 @@ html.scroll-down .header-preview > .site-header-wrapper {
   color: var(--docs-accent);
 }
 
-.docs-section--wordpress {
-  --docs-accent: #ff666e;
-  --docs-ink: #f7f5f2;
-  --docs-muted: #c4c0bc;
-  --docs-line: #393636;
-  --docs-surface: #1b1919;
-
-  background: #000;
-  color: var(--docs-ink);
-
-  .listing-post__date {
-    color: var(--docs-muted);
-  }
-
-  .text-component__rich-text a {
-    color: inherit;
-  }
+.docs-section--wordpress :is(.text-component__rich-text, .editorial__text) a {
+  color: inherit;
+  text-decoration: underline;
 }
 
 .header-preview {
@@ -153,6 +139,12 @@ html.scroll-down .header-preview > .site-header-wrapper {
   min-width: 0;
 }
 
+.feature__body > h4,
+.feature-variants__examples,
+.playground__toolbar > h5 {
+  color: #f00;
+}
+
 .feature__utilities {
   list-style: none;
 
@@ -186,20 +178,48 @@ html.scroll-down .header-preview > .site-header-wrapper {
 .playground {
   min-width: 0;
   overflow-wrap: anywhere;
+
+  [data-preview] > .text-component {
+    margin-block: 0;
+  }
+}
+
+.playground__toolbar {
+  align-items: baseline;
+
+  details {
+    flex: 1;
+  }
+
+  summary {
+    text-align: right;
+  }
 }
 
 .playground__panel {
   border: 1px solid var(--docs-line);
   background: var(--docs-surface);
 
-  :is(input, select, textarea, button) {
+  :is(input, select, textarea, .playground__editor) {
     font: inherit;
     color: var(--docs-ink);
-    background: var(--docs-surface);
-    border: 1px solid var(--docs-muted);
-    padding: var(--space-xs) var(--space-sm);
+    background: settings.$white;
+    border: 1px solid color-mix(in srgb, var(--docs-muted) 70%, var(--docs-line));
+    padding: var(--space-xs);
     min-width: 0;
     max-width: 100%;
+  }
+
+  button {
+    color: var(--docs-accent);
+    background: transparent;
+    border: 0;
+    padding: 0;
+    font: inherit;
+  }
+
+  :is(button, summary) {
+    line-height: 2;
   }
 
   :is(button, summary, select, input[type='checkbox']) {
@@ -207,7 +227,7 @@ html.scroll-down .header-preview > .site-header-wrapper {
   }
 
   :is(button:hover, summary:hover) {
-    color: var(--docs-accent);
+    text-decoration: underline;
   }
 
   :focus-visible {
@@ -215,8 +235,19 @@ html.scroll-down .header-preview > .site-header-wrapper {
     outline-offset: 2px;
   }
 
-  textarea {
-    resize: vertical;
+  textarea, .playground__editor {
+    box-sizing: border-box;
+    height: 60px;
+    resize: none;
+    overflow: auto;
+  }
+
+  .playground__editor {
+    white-space: pre-wrap;
+    font-weight: 400;
+
+    p { margin: 0; }
+    a { color: var(--docs-accent); text-decoration: underline; }
   }
 
   pre {
@@ -227,9 +258,18 @@ html.scroll-down .header-preview > .site-header-wrapper {
 .playground__field {
   display: grid;
   align-content: start;
-  gap: var(--space-xs);
   min-width: 0;
   color: var(--docs-muted);
+
+  &--wide {
+    grid-column: 1 / -1;
+  }
+
+  @media (width < map.get(settings.$breakpoints, md)) {
+    :is(input, select, textarea, .playground__editor) {
+      font-size: settings.$root-font-size;
+    }
+  }
 
   input[type='checkbox'] {
     justify-self: start;

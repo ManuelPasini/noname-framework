@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import Twig from 'twig';
 import { pageDefaults } from '../docs/content/site.js';
+import { safeLink, readRichText } from '../docs/js/rich-text.js';
 import { registerTemplates, updateValue, mountPlayground } from '../docs/js/playground.js';
 
 const demos = pageDefaults.sections.flatMap(section => section.features).filter(f => f.playground);
@@ -44,16 +45,53 @@ test('nested edits preserve other instances, media and trusted defaults', () => 
   const edit = (path, input) => updateValue(data, controls.find(c => c.path === path), input);
   assert.equal(edit('text.alignment', { value: 'left" onclick="bad' }), false);
   assert.equal(data.text.alignment, 'center');
-  edit('text.embedded', { checked: false });
   edit('text.title', { value: '<svg onload=alert(1)>' });
-  edit('text.rich_text', { value: '<script>bad()</script> &\nLine\n\nNext' });
-  assert.equal(data.text.embedded, false);
+  const text = value => ({ nodeType: 3, textContent: value });
+  const paragraph = value => ({ nodeType: 1, tagName: 'P', childNodes: [text(value)] });
+  edit('text.rich_text', {
+    textContent: 'Next', childNodes: [paragraph('<script>bad()</script> &\nLine'), paragraph('Next')]
+  });
+  assert.equal(data.text.embedded, true);
   assert.equal(defaults.text.embedded, true);
-  assert.equal(defaults.text.rich_text, '');
+  assert.match(defaults.text.rich_text, /<strong>/);
   assert.deepEqual(data.background_image, defaults.background_image);
   const html = render(feature.template, data);
   assert.doesNotMatch(html, /<script|<svg/);
   assert.match(html, /&lt;script&gt;bad\(\)&lt;\/script&gt; &amp;<br>Line<\/p><p>Next/);
+});
+
+test('Body examples include a bold phrase and a link in all three previews', () => {
+  for (const feature of demos) {
+    const html = render(feature.template, feature.playground.defaults);
+    assert.match(html, /<strong>[^<]+<\/strong>/);
+    assert.match(html, /<a href="[^"]+">[^<]+<\/a>/);
+  }
+});
+
+test('only safe formatting and link destinations reach the preview', () => {
+  for (const url of ['javascript:alert(1)', 'Data:text/html,bad', 'java\nscript:bad']) {
+    assert.equal(safeLink(url), '');
+  }
+  const element = (tagName, childNodes, href) => ({
+    nodeType: 1, tagName, childNodes, getAttribute: () => href
+  });
+  const label = { nodeType: 3, textContent: 'A & B' };
+  const html = readRichText({ textContent: 'A & B', childNodes: [
+    element('B', [label]), element('A', [label], '#text'), element('IMG', []),
+    element('SCRIPT', [label]), element('A', [label], 'javascript:bad')
+  ] });
+  assert.equal(html, '<p><strong>A &amp; B</strong><a href="#text">A &amp; B</a>A &amp; B</p>');
+});
+
+test('embedding is fixed by composition while generic checkbox controls remain available', () => {
+  const text = demos.find(f => f.id === 'text').playground;
+  const full = demos.find(f => f.id === 'full-screen').playground;
+  assert.equal(text.defaults.embedded, false);
+  assert.equal(full.defaults.text.embedded, true);
+  assert.ok([...text.controls, ...full.controls].every(c => !c.path.endsWith('embedded')));
+  const data = { enabled: true };
+  updateValue(data, { type: 'checkbox', path: 'enabled' }, { checked: false });
+  assert.equal(data.enabled, false);
 });
 
 test('number controls retain numeric types, validate bounds and address indexed properties', () => {

@@ -50,6 +50,14 @@ add_action('carbon_fields_register_fields', function () {
         ->add_fields([$components_field]);
 });
 
+function pixelcut_normalize_rich_text(string $value): string {
+    $value = trim($value);
+    if ($value !== '' && !preg_match('/<p\b[^>]*>/i', $value)) {
+        $value = wpautop($value);
+    }
+    return wp_kses_post($value);
+}
+
 function pixelcut_normalize_image(int $id, string $size): array {
     return [
         'src' => $id ? (wp_get_attachment_image_url($id, $size) ?: '') : '',

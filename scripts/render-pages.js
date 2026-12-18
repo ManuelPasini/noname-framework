@@ -7,9 +7,15 @@ import { discoverPages } from "./discover-pages.js";
 const root = resolve(import.meta.dirname, "../docs");
 const navigation = pageDefaults.sections.map(({ output, label }) => ({ output, label }));
 
+const isMultiline = control => ['textarea', 'rich_text'].includes(control.type);
+
 // Show the actual demo wrapper and its data, including when JavaScript is disabled.
 for (const feature of pageDefaults.sections.flatMap(section => section.features)) {
   if (!feature.playground) continue;
+  // Keep the tab order consistent with the full-width rows.
+  feature.playground.controls = feature.playground.controls.toSorted(
+    (a, b) => Number(isMultiline(a)) - Number(isMultiline(b))
+  );
   const wrapper = await readFile(resolve(root, "templates", feature.template), "utf8");
   const defaults = JSON.stringify(feature.playground.defaults, null, 2);
   feature.code = `{% set component = ${defaults} %}\n${wrapper.trim()}`;
