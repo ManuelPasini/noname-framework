@@ -9,7 +9,7 @@
     "dev": "vite",
     "build": "npm run build:docs && npm run build:theme",
     "build:docs": "npm run render && vite build",
-    "build:vercel": "npm run build:docs -- --base=/UncalledFor/ --outDir=../dist/vercel/UncalledFor",
+    "build:vercel": "npm run build:docs -- --outDir=../dist/vercel/UncalledFor",
     "build:theme": "vite build --config vite.theme.config.js",
     "watch:theme": "vite build --config vite.theme.config.js --watch",
     "preview": "vite preview"

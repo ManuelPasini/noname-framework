@@ -43,7 +43,7 @@ Queste convenzioni valgono in tutto il repository. Prima di intervenire, leggi i
 
 - Mantieni direttamente in `docs/templates/` solo i punti di ingresso delle pagine. `discoverPages()` genera un output HTML per ogni Twig a questo livello. `index.twig` ospita l'introduzione e il manifesto di Framework. `components.twig` introduce la libreria Components.
 - In `documentationPages` associa Foundations e Primitives a Framework e la libreria a Components. Mantieni una sola navigazione locale per pagina, raggruppata per sezione. Usa `integration` per la guida WordPress separata dalle demo. `pageDefaults.sections` è derivato dalle pagine e condiviso con il Playground.
-- Riusa `docs/layouts/base.twig` per head, header, navigazione principale e footer. Mantieni in `docs/components/sections.twig` la navigazione locale e il ciclo delle feature, incluse le varianti dei playground. Per gli spostamenti tra pagine usa link relativi come `components.html#editorial`. Conserva `aria-current="page"` e ancore univoche.
+- Riusa `docs/layouts/base.twig` per head, header, navigazione principale e footer. Mantieni in `docs/components/sections.twig` la navigazione locale e il ciclo delle feature, incluse le varianti dei playground. Nella navigazione tra pagine usa `%BASE_URL%components.html#editorial` per gestire anche la homepage senza barra finale `/UncalledFor`. Conserva `aria-current="page"` e ancore univoche.
 - Esegui `node --test scripts/docs-pages.test.js` e controlla entrambe le pagine in Vite, nella build statica e sotto `/UncalledFor/`. Verifica la navigazione laterale su desktop e il suo posizionamento sopra il contenuto su mobile.
 
 ## Component Playground nella documentazione

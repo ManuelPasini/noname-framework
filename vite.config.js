@@ -53,15 +53,16 @@ function twigWatcher() {
     }
 }
 
-export default defineConfig({
+export default defineConfig(({ command, isPreview }) => ({
     root: resolve(__dirname, 'docs'),
+    base: command === 'build' || isPreview ? '/UncalledFor/' : '/',
     server: { fs: { allow: [__dirname] } },
     plugins: [twigWatcher()],
     build: {
-        outDir: resolve(__dirname, 'dist/docs'),
+        outDir: resolve(__dirname, 'dist/docs/UncalledFor'),
         emptyOutDir: true,
         rollupOptions: {
             input: discoverPages().map(({ output }) => resolve(__dirname, 'docs', output))
         }
     }
-})
+}))

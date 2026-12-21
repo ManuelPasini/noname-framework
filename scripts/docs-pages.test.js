@@ -22,7 +22,11 @@ test('two pages share one main navigation and group their local links by archite
   for (const [file, groups] of Object.entries(expected)) {
     const html = pages.get(file);
     const nav = [...html.matchAll(/<nav\b[^>]*>([\s\S]*?)<\/nav>/g)];
-    assert.deepEqual([...nav[0][1].matchAll(/href="([^"]+)"/g)].map(m => m[1]), Object.keys(expected));
+    const destinations = [...nav[0][1].matchAll(/href="([^"]+)"/g)].map(m => m[1]);
+    const resolved = destinations.map(href =>
+      new URL(href.replace('%BASE_URL%', '/UncalledFor/'), 'https://manuel-pasini.vercel.app/UncalledFor').pathname
+    );
+    assert.deepEqual(resolved, ['/UncalledFor/index.html', '/UncalledFor/components.html']);
     assert.equal(html.match(/aria-label="On this page"/g).length, 1);
     const links = Object.entries(groups).flatMap(([id, features]) => [id, ...features]);
     if (file === 'components.html') links.push('wordpress');
@@ -35,7 +39,7 @@ test('two pages share one main navigation and group their local links by archite
       assert.deepEqual(features.map(match => match[1]), ids);
     }
     const active = [...html.matchAll(/<a href="([^"]+)" aria-current="page">/g)];
-    assert.deepEqual(active.map(match => match[1]), [file]);
+    assert.deepEqual(active.map(match => match[1]), ['%BASE_URL%' + file]);
   }
 });
 
@@ -57,7 +61,7 @@ test('relative documentation links and anchors resolve without JavaScript', () =
     const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
     assert.equal(new Set(ids).size, ids.length, file);
     for (const [, href] of html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)) {
-      const [target, anchor] = href.replaceAll('&#x23;', '#').split('#');
+      const [target, anchor] = href.replace('%BASE_URL%', '').replaceAll('&#x23;', '#').split('#');
       if (/^[a-z]+:/i.test(target)) continue;
       const destination = pages.get(target || file);
       assert.ok(destination, file + ' → ' + href);

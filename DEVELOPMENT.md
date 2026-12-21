@@ -8,8 +8,8 @@ Segui le [convenzioni del repository](AGENTS.md). Per installare le dipendenze e
 | --- | --- |
 | `npm run render` | Genera gli HTML in `docs/` dai Twig direttamente sotto `docs/templates/`. |
 | `npm run dev` | Esegue il rendering iniziale tramite `predev` e avvia Vite per le demo. |
-| `npm run build:docs` | Renderizza e compila il sito statico in `dist/docs/`. |
-| `npm run preview` | Serve la build locale della documentazione. |
+| `npm run build:docs` | Compila il sito statico in `dist/docs/UncalledFor/`. |
+| `npm run preview` | Serve la build locale della documentazione sotto `/UncalledFor/`. |
 | `npm run build:vercel` | Compila le demo con base `/UncalledFor/` in `dist/vercel/UncalledFor/`. |
 | `npm run build:theme` | Rigenera asset, manifest e copie Twig del tema. |
 | `npm run watch:theme` | Mantiene attiva la build del tema durante le modifiche. |
@@ -31,7 +31,7 @@ I template estendono `docs/layouts/base.twig` e personalizzano il blocco `introd
 
 Il pulsante **Hide sidebar** accanto a **On this page** espande le demo a tutta la larghezza disponibile, mantenendo i margini laterali. Il pulsante fisso **Show sidebar** in alto a sinistra ripristina la navigazione. `docs/js/sidebar.js` cambia il layout senza ricreare le anteprime. Senza JavaScript la navigazione resta visibile e i due pulsanti sono nascosti.
 
-Usa ancore locali come `#primitives` nella stessa pagina e link relativi come `index.html#images` o `components.html#gallery` tra pagine. Questo mantiene il percorso base anche sotto `/UncalledFor/`.
+Usa ancore locali come `#primitives` nella stessa pagina. Per la navigazione tra pagine usa il prefisso Vite `%BASE_URL%` nel layout, per esempio `%BASE_URL%components.html`. Il sito pubblico serve la homepage anche come `/UncalledFor` senza barra finale. Da questo URL il browser risolverebbe un semplice `components.html` nella radice del portfolio. In sviluppo la base resta `/`.
 
 ## Dalla demo al tema
 
@@ -97,4 +97,6 @@ Apri la demo compilata e verifica anche la pagina WordPress quando pertinente. S
 
 ## Distribuzione
 
-Per il sito statico pubblica il contenuto di `dist/docs/` alla base prevista. Per WordPress esegui `npm run build:theme` e `composer install --working-dir=theme --no-dev`. Trasferisci la cartella completa `theme/`, inclusi `style.css`, file PHP, `inc/`, `views/`, `assets/`, `components/` e `vendor/`. La junction è locale. Migra separatamente database, pagine, menu, utenti, opzioni e media.
+Per il portfolio pubblica `dist/docs/UncalledFor/` come cartella `UncalledFor` nella radice del sito, rispettando le maiuscole. La build standard rigenera solo questa sottocartella della documentazione. Per la configurazione Vercel del repository, `vercel.json` usa `dist/vercel/` come radice e `npm run build:vercel` genera la stessa struttura. Entrambe le build usano la base definita in `vite.config.js`.
+
+Per WordPress esegui `npm run build:theme` e `composer install --working-dir=theme --no-dev`. Trasferisci la cartella completa `theme/`, inclusi `style.css`, file PHP, `inc/`, `views/`, `assets/`, `components/` e `vendor/`. La junction è locale. Migra separatamente database, pagine, menu, utenti, opzioni e media.

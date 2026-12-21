@@ -15,7 +15,7 @@ npm ci
 npm run dev
 ```
 
-Apri l'indirizzo indicato da Vite. `npm run build` genera prima la documentazione in `dist/docs/` e poi gli asset e i template del tema in `theme/assets/` e `theme/components/`. Modifica i sorgenti in `src/` e `docs/`. Le copie generate vengono sostituite dalla build.
+Apri l'indirizzo indicato da Vite. `npm run build` genera prima la documentazione in `dist/docs/UncalledFor/` e poi gli asset e i template del tema in `theme/assets/` e `theme/components/`. Per aggiornare [UncalledFor. sul sito portfolio](https://manuel-pasini.vercel.app/UncalledFor) pubblica la cartella `UncalledFor` completa nella radice del sito. La build conserva gli altri contenuti di `dist/docs/`.
 
 La documentazione è divisa in due pagine.
 

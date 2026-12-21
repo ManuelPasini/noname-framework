@@ -9,7 +9,7 @@
       </header>
       <nav class="docs-nav flex flex-wrap gap-lg py-sm text-sm weight-700" aria-label="Main navigation">
         {% for item in navigation %}
-          <a href="{{ item.output }}"{% if item.output == page.output %} aria-current="page"{% endif %}>{{ item.label }}</a>
+          <a href="%BASE_URL%{{ item.output }}"{% if item.output == page.output %} aria-current="page"{% endif %}>{{ item.label }}</a>
         {% endfor %}
       </nav>
     </div>
